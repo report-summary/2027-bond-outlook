@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 美國債市跨機構展望</title>
+<meta name="claude:search" content="整合七家投資銀行 2027 年展望的美國債市研究網頁，依總經、通膨、Fed、財政、殖利率、公債供給、公司債與 AI 雲端業者債等主題，整理各家共識、分歧與立場分布。含各家數字對照、逐季預測圖、久期衝擊試算器、依機構篩選，風格類似券商研究入口網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  研究台：冷靜、精確，先給結論再給證據
+   IDEA   券商固定收益研究入口：側欄目錄＋主題卡＋數據工作台
+   PICTURE 首屏是六家 10 年期年底預測的區間條與共識數字
+   COLOUR/TYPE 深青綠為主、灰藍為輔、磚紅標分歧；Noto Sans TC＋Inter Tight 數字
+   LAYOUT 頂列分頁、左側目錄（900px 以上固定）、內容 1240px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1718);--panel:light-dark(#f3f7f7,#152224);--line:light-dark(#d7e3e4,#29393b);--ink:light-dark(#122022,#e6eeee);--mute:light-dark(#566668,#9fb1b3);--teal:light-dark(#006666,#4fb3b0);--teal2:light-dark(#4d8791,#7fb3ba);--red:light-dark(#b3412e,#ef8a73);--green:light-dark(#2e7d4f,#7fcf9c);--hi:light-dark(#fff3c4,#4a4120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+.num{font-family:"Inter Tight","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal)}mark{background:var(--hi);color:inherit;padding:0 1px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;padding:8px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:260px;opacity:0;transition:opacity .12s}#tip.on{opacity:1}#tip .tr{display:flex;gap:6px;align-items:center}#tip .tr.off{opacity:.45}#tip .tr i{width:9px;height:9px;border-radius:50%;flex:none}#tip .tr span{margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums}.hb{border-radius:4px;cursor:default}.hb:hover{background:var(--panel)}svg [data-tip]{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+/* 細項數據表格：卡片化、左右並排上下對齊 */
+.xg{grid-auto-flow:row dense}
+.xg>.xt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;box-shadow:0 1px 2px rgba(18,32,34,.04)}
+.xg>.xt:not(.full){display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start}
+.xg>.xt.wide{grid-column:1/-1}
+.xg>.xt.stretch>.bd>.scroll,.xg>.xt.stretch>.bd>.scroll>table{height:100%}
+.xg>.xt>.cap{font-size:15.5px;font-weight:700;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--teal);align-self:start}
+.xg>.xt>.bd{min-width:0}.xt.full>.bd{display:contents}
+.xg>.xt table th,.xg>.xt table td{text-align:center;vertical-align:middle}
+.xg>.xt table th:first-child,.xg>.xt table td:first-child{text-align:left}
+.xg>.xt table thead th{background:var(--panel);color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);white-space:normal}
+:where(.xg>.xt table tbody tr:nth-child(even) td){background:rgba(0,0,0,.018)}
+:where(.xg>.xt table tbody tr:hover td){background:rgba(0,107,103,.06)}
+.xg>.xt table td:first-child{font-weight:600}
+.xg>.xt table td.n,.xg>.xt table th.n{font-variant-numeric:tabular-nums}
+.xg>.xt table tbody tr:last-child td{border-bottom:0}
+.xg>.xt>.src{font-size:12.5px;line-height:1.65;color:var(--mute);margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);align-self:start}
+/* 內文左右對齊 */
+main p,main li,.src,.xp,.note,.deep li,.lead,.sub{text-align:justify}.xg>.xt.full>.cap{align-self:stretch}
+.xg>.xt table.eqw{table-layout:fixed}.xg>.xt table.eqw th:first-child{width:9.5em}
+@media(max-width:720px){
+ .scroll table .sh{white-space:nowrap}
+ .scroll table td:not(.sh){min-width:7em}
+ .scroll table th:first-child,.scroll table td:first-child{min-width:6.2em}
+ .scroll table td{min-width:3.4em}
+ .stack td,.stack td *{white-space:normal!important;min-width:0!important;word-break:normal}
+ .xg>.xt{padding:14px 12px 12px}
+}
+.scroll.ovf{position:relative}.scroll.ovf::before{content:'← 表格可左右滑動 →';display:block;position:sticky;left:0;font-size:11.5px;color:var(--mute);padding:0 0 6px}
+/* 深度解讀：預設收起 */
+.deep>summary{list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deep>summary::-webkit-details-marker{display:none}
+.deep>summary::before{content:'▸';color:var(--teal);font-size:14px;transition:transform .15s}
+.deep[open]>summary::before{transform:rotate(90deg)}
+.deep>summary .hint{font-size:13px;font-weight:500;color:var(--teal);background:var(--panel);border-radius:999px;padding:3px 10px}
+.deep>summary .hint::after{content:'點此展開，看各家細節與數字口徑'}
+.deep[open]>summary .hint::after{content:'點此收起'}
+.deep:not([open]){background:var(--panel)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(3vw,14px)}
+.top .brand{font-weight:700;letter-spacing:.02em;white-space:nowrap}.top .brand small{font-weight:400;opacity:.8;margin-left:6px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
+.tabs a:hover,.tabs a.on{background:rgba(255,255,255,.18)}
+.srch{margin-left:auto;display:flex;gap:6px;align-items:center}.srch input{width:min(240px,60vw);padding:8px 10px;border-radius:6px;border:0;background:#fff;color:#122022;font-size:16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px;z-index:99}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1320px;margin:0 auto}
+@media(min-width:900px){.wrap{grid-template-columns:230px minmax(0,1fr)}.side{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}}
+.side{padding:20px 14px;border-right:1px solid var(--line);font-size:14px}
+.side h4{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:500}.side a{display:block;padding:5px 8px;border-radius:5px;text-decoration:none;color:var(--ink)}.side a:hover{background:var(--panel)}
+@media(max-width:899px){.side{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--line)}.side h4{width:100%;margin:4px 0}.side a{background:var(--panel)}}
+main{padding:0 max(3vw,16px) 60px}
+</style>
+<a class="skip" href="#overview">略過導覽</a>
+<header class="top">
+  <div class="brand">固定收益研究<small>Fixed Income Research</small></div>
+  <nav class="tabs" aria-label="分頁">
+    <a href="#overview" data-tab="overview">本期重點</a><a href="#macro" data-tab="macro">報告</a><a href="#data" data-tab="data">數據與工具</a><a href="#sources" data-tab="sources">研究原文</a>
+  </nav>
+</header>
+<div class="wrap">
+<aside class="side" aria-label="目錄">
+  <h4>本期重點</h4><a href="#overview">總覽與十大主題</a>
+  <h4>研究目錄</h4>
+  <a href="#macro">總經與 AI 投資</a><a href="#inflation">通膨（CPI／PCE）</a><a href="#fed">Fed 利率路徑</a><a href="#bs">Fed 資產負債表</a><a href="#fiscal">財政、債務上限與關稅</a><a href="#rates">殖利率與曲線</a><a href="#supply">公債供給</a><a href="#credit">公司債利差與產業</a><a href="#ai">AI 雲端業者債</a><a href="#alloc">情境與資產配置</a>
+  <h4>數據與工具</h4><a href="#data">各家數字</a><a href="#paths">逐季路徑</a><a href="#calc">久期衝擊試算</a><a href="#sources">機構一覽與來源</a>
+</aside>
+<main>
+
+<style>
+.hero{padding:34px 0 26px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+.hero .sub{color:var(--mute);margin:8px 0 0}
+.meta{font-size:14px;color:var(--mute);margin-top:6px}
+.firm{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;align-items:center}
+.firm span{font-size:14px;color:var(--mute);margin-right:4px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+@media(max-width:820px){.lead{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-family:"Inter Tight","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--teal);line-height:1.1}
+.kpi small{color:var(--mute);font-size:13px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{font-size:14px;font-weight:700;margin:0 0 6px}
+.note{font-size:13px;color:var(--mute)}
+.keys{counter-reset:k;list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.keys li{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.keys li a{font-weight:700;text-decoration:none;display:block;margin-bottom:4px}
+</style>
+<section id="overview" class="hero">
+  <h1>2027 美國債市跨機構展望</h1>
+  <p class="sub">七家投行怎麼看成長、通膨、Fed、美債與公司債——共識在哪、分歧在哪、對固收配置的意涵</p>
+  <div class="meta">研究更新 2026.12.08｜資料：GS、JPM、UBS、Barclays、BofA、Morgan Stanley、Citi 年度展望（更新至 12/7）</div>
+  <div class="firm" role="group" aria-label="機構視角"><span>機構視角</span><button class="chip" data-f="ALL" aria-pressed="true">全部</button></div>
+  <div class="lead">
+    <div>
+      <p class="figcap">10 年期美債 2027 年底預測：區間 4.6%～5.0%（12/17 收盤 4.986%）</p>
+      <div class="fig" id="heroFig" style="min-height:280px"></div>
+      <p class="note">各家年度展望；MS 為其經濟報告轉述利率團隊預測，Citi 為全球總經展望。灰色虛線為各家報告的起點（11/20 收盤 4.91%），紅線為 12/17 收盤 4.986%。</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <ol class="keys" id="keys"></ol>
+</section>
+
+<style>
+.theme{padding:40px 0 8px;border-bottom:1px solid var(--line)}
+.theme h2{font-size:clamp(24px,2.6vw,32px)}
+.theme .hl{font-size:18px;margin:10px 0 18px;max-width:70ch}
+.cd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.cd{grid-template-columns:minmax(0,1fr)}}
+.cd div{border-radius:10px;padding:14px 16px;background:var(--panel)}
+.cd h3{font-size:15px;margin-bottom:6px}.cd .c h3{color:var(--teal)}.cd .d h3{color:var(--red)}
+.cd p{margin:0}
+.dist{margin:18px 0 6px}.dist h3{font-size:15px;margin-bottom:8px}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;font-size:13px}
+.bar span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;padding:0 6px;overflow:hidden}
+.tl{display:flex;gap:10px;align-items:stretch}
+.tc{min-width:0;display:flex;flex-direction:column}
+.th{background:var(--g);color:#fff;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:6px;display:flex;justify-content:space-between;gap:8px;align-items:center;position:relative;margin-bottom:12px}
+.th::after{content:'';position:absolute;left:18px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--g)}
+.th span{background:rgba(255,255,255,.25);border-radius:999px;padding:0 8px;font-size:12.5px}
+.tc .view{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}.tc .view li{flex:1 1 auto}.tc .view li.hid{display:none}
+.view li{padding:12px 14px;border:1px solid var(--line);border-top:3px solid var(--g,var(--teal));border-radius:8px;font-size:15px;line-height:1.6;background:var(--bg)}
+.view li b{font-family:"Inter Tight","Microsoft JhengHei","PingFang TC",sans-serif;margin-right:6px}
+.view li cite{font-style:normal;font-size:12.5px;color:var(--mute);display:block;margin-top:6px}
+.none{font-size:13px;color:var(--mute);margin:0;padding:4px 2px}
+@media(max-width:760px){.tl{flex-direction:column}.tc{flex:none!important}}
+.so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 30px}
+@media(max-width:820px){.so{grid-template-columns:minmax(0,1fr)}}
+.so div{border-top:3px solid var(--teal2);padding-top:8px}.so h3{font-size:15px;margin-bottom:4px}.so p,.so ul{margin:0;font-size:15px}.so ul{padding-left:18px}
+.hid{display:none!important}.dim{opacity:.35}
+.xd{margin:8px 0 6px}.xd>h3,.deep>summary{font-size:16px;font-weight:700;margin:0 0 10px}
+.xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px 24px}
+.xt.full{grid-column:1/-1;display:flex;flex-direction:column}.xt.full .src{order:2}.xt.full .xp{order:3}.xp{font-size:16px;line-height:1.75;color:var(--ink);margin:22px 0 0;padding:18px 22px 10px;background:var(--panel);border-left:4px solid var(--teal);border-radius:0 10px 10px 0}.xp::before{content:'逐項解讀';display:block;font-weight:700;font-size:15px;color:var(--teal);margin-bottom:10px}.xp p{margin:0 0 12px}.xp p:last-child{padding-top:10px;border-top:1px dashed var(--line);color:var(--mute)}.xt .cap{font-size:14px;font-weight:700;margin:0 0 4px}.xt .src{font-size:12.5px;color:var(--mute);margin:4px 0 0}
+.xt table{font-size:14px}.xt td,.xt th{padding:6px 8px}
+td.up{background:color-mix(in srgb,var(--green) 18%,transparent)}td.dn{background:color-mix(in srgb,var(--red) 16%,transparent)}td.mid{background:var(--panel)}
+.hb{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.5em;gap:6px;align-items:center;font-size:14px;margin:5px 0}
+.hb i{display:block;height:16px;border-radius:3px;background:var(--teal2)}.hb i.neg{background:var(--red)}.hb .v{text-align:right;font-family:"Inter Tight","Microsoft JhengHei","PingFang TC",sans-serif;white-space:nowrap}
+.deep{margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.deep>summary{cursor:pointer;margin:0;min-height:28px}
+.deep ul{margin:12px 0 0;padding-left:20px}.deep li{margin:0 0 10px;font-size:15.5px}
+.deep table{font-size:13.5px;margin:6px 0}
+</style>
+<div id="themes"></div>
+
+<style>
+.dsec{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+.dsec h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:"Inter Tight","Microsoft JhengHei","PingFang TC",sans-serif}
+tr.sum td{background:var(--panel);font-weight:500}
+col.on,td.on,th.on{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:4px}.lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+</style>
+<section id="data" class="dsec">
+  <h2>各家數字</h2>
+  <p class="note">2027 年預測；GDP 與通膨為第四季對第四季；利差單位 bp（現值→2027 年底），各家指數口徑不同，只宜比較方向與幅度。點選上方「機構視角」可標示該機構欄位。</p>
+  <div class="scroll"><table id="numT"></table></div>
+</section>
+<section id="paths" class="dsec">
+  <h2>逐季路徑</h2>
+  <div class="two">
+    <div><p class="figcap">實質 GDP 季增年率（%）</p><div class="fig" id="gdpFig"></div><div class="lg" id="gdpLg"></div></div>
+    <div><p class="figcap">10 年期美債季末點位（%）</p><div class="fig" id="ytFig"></div><div class="lg" id="ytLg"></div></div>
+    <div><p class="figcap">聯邦基金利率上限，季末（%）</p><div class="fig" id="ffFig"></div><div class="lg" id="ffLg"></div></div>
+    <div><p class="figcap">MS 五種情境：利率與經濟</p><div class="scroll"><table id="msT" class="stack"></table></div></div>
+  </div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.ctl label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.ctl select,.ctl input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;min-height:44px}
+.ctl input[type=range]{width:100%;min-height:44px;accent-color:var(--teal)}
+.res{background:var(--panel);border-radius:12px;padding:20px}
+.res .big{font-size:clamp(34px,5vw,52px);font-family:"Inter Tight","Microsoft JhengHei","PingFang TC",sans-serif;line-height:1;margin:6px 0}
+.res .row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+</style>
+<section id="calc" class="dsec">
+  <h2>久期衝擊試算</h2>
+  <p class="note">以平價公債（票息＝目前殖利率、半年付息）精確重新定價，估算殖利率瞬間變動的價格影響，以及持有一年的約略總報酬（票息＋價格變動，不含滾動收益與再投資）。簡化試算，僅供說明，非投行預測。</p>
+  <div class="calc">
+    <div class="ctl">
+      <label for="cT">天期</label><select id="cT"><option value="2">2 年期</option><option value="5">5 年期</option><option value="10" selected>10 年期</option><option value="30">30 年期</option></select>
+      <label for="cY">目前殖利率（%）</label><input id="cY" type="number" step="0.001" value="4.986">
+      <label for="cD">殖利率變動：<span id="cDv" class="num">0 bp</span></label><input id="cD" type="range" min="-150" max="150" step="5" value="0">
+      <label>依各家 10 年期年底預測帶入（起點：12/17 收盤 4.986%）</label>
+      <div id="presets" class="firm" style="margin:0"></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="note">價格變動</div><div class="big num" id="rP">0.00%</div>
+      <div class="row"><span>修正存續期間（約）</span><span class="num" id="rD"></span></div>
+      <div class="row"><span>一年約略總報酬</span><span class="num" id="rT"></span></div>
+      <div class="row"><span>損益兩平升幅（一年票息抵銷）</span><span class="num" id="rB"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sources" class="dsec">
+  <h2>機構一覽與研究原文</h2>
+  <div class="scroll"><table id="srcT" class="stack"></table></div>
+  <h3 style="font-size:17px;margin:22px 0 6px">方法與註釋</h3>
+  <ul class="note" style="font-size:14px">
+    <li>本頁整理自各投行 2027 年度展望報告。</li>
+    <li>年度數字以第四季對第四季為準；BofA、Barclays 另有年均值口徑，詳見各主題。UBS 逐季 GDP 取自其利率團隊總表。</li>
+    <li>立場分布為依各家明確數字或文字歸類；未提供者列為「未涵蓋」。</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script>
+{
+const F=['GS','JPM','UBS','Barclays','BofA','MS','Citi'];
+const COL={GS:'#006666',JPM:'#b3412e',UBS:'#7fb3ba',Barclays:'#d39a2a',BofA:'#5b6770',MS:'#7e5a9b',Citi:'#2e7d4f'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SRC={
+ GSe:'GS 總經展望（2027 US Outlook，11/15）',GSr:'GS 利率展望（2027 Global Rates Outlook，11/16）',GSc:'GS 信用展望（2027 Global Credit Outlook，11/18）',
+ JPe:'JPM 總經展望（After the AI High，11/19）',JPf:'JPM 固收展望（U.S. Fixed Income Markets 2027 Outlook，11/25）',JPs:'JPM 公債供給展望（One cannot live on T-bills alone）',JPy:'JPM 年度展望（2027 Year Ahead Outlook，12/2）',
+ UBe:'UBS 總經展望（Global Economic Perspectives，11/10）',UBr:'UBS 利率展望（US Rates Strategy，11/20）',UBc:'UBS 信用展望（2027 Global Credit Outlook，11/18）',
+ BAg:'Barclays 總經展望（Global Outlook，11/19）',BAr:'Barclays 利率展望（US Rates 2027 Outlook，11/30）',BAc:'Barclays 信用展望（Global Credit Outlook，12/2）',BAs:'Barclays IG／HY 產業展望',
+ BOe:'BofA 經濟展望（US Economic Viewpoint）',BOc:'BofA IG 展望（Year Ahead 2027 IG Credit Strategist，11/23）',
+ MSe:'MS 經濟展望（2027 US Economics Outlook，11/15）',MSc:'MS 信用展望（2027 US Credit Strategy Outlook，11/19）',CIe:'Citi 全球總經展望（Global Economic Outlook & Strategy，12/3）',CIs:'Citi 供給展望（The High-Grade Beat，12/1）',CIh:'Citi 非投資等級債展望（The Speculative Grade Beat：2027 AI Financing Outlook，12/7）',
+ CBO:'網路資料：CBO 2026 年 2 月基準、眾院預算委員會、CRFB',NEWS:'網路新聞：Axios、Reuters、Al Jazeera'};
+
+/* ---------- themes ---------- */
+const T=[
+{id:'macro',p:[2],t:'總經與 AI 投資',hl:'不衰退的慢降溫：2027 年 GDP 1.9%～2.5%，AI 資本支出抵銷高利率與財政退場的拖累。',
+ c:'七家都不預期衰退，成長大致落在潛在成長率附近；消費穩健、企業投資強勁，被住宅與淨出口抵銷。',
+ d:'差在路徑與情境權重：JPM 前高後低（下半年 1.8%、1.5%），MS 前低後高；JPM 把下行情境放得較重。',
+ dist:{label:'2027 GDP（Q4/Q4）',g:[['高於潛在（≥2.4%）',['GS','MS'],'#006666'],['接近潛在（2.1%～2.3%）',['UBS','BofA'],'#7fb3ba'],['低於潛在（≤2.0%）',['Barclays','JPM','Citi'],'#b3412e']]},
+ v:[['GS','GDP 2.4%，略高於 2.3% 潛在成長；企業投資 +8%，一半來自 AI，但 AI 對帳面 GDP 僅貢獻約 0.2 個百分點（真實約 0.6）。','GSe'],
+  ['JPM','GDP 1.9%，AI 週期「更成熟、更溫和」：實質資本支出成長由 10% 降至 8%，消費由 2.6% 降至 1.7%。','JPe'],
+  ['UBS','GDP 2.2%，雲端業者投資近 1.8 兆美元；財政由 +0.5 轉為 -0.2 個百分點拖累，2028 年再加速。','UBe'],
+  ['Barclays','約 2.0%；AI 對成長貢獻由 2026 年 1.0 降至 0.7、2028 年 0.2；資本支出 55% 落在下半年。','BAc'],
+  ['BofA','GDP 2.2%（年均 2.3%），企業投資至少強到上半年；能源衝擊消退抵銷略負面的財政衝擊。','BOe'],
+  ['MS','GDP 2.5%；AI 貢獻 0.9 個百分點、進口拖累 0.6；基準情境機率 45%，上下行情境機率相當。','MSe'],
+  ['Citi','GDP 2.0%（全年 2.3%），季增年率 2.1%→1.9% 平穩略降；經濟「沒有過熱」，消費撐住成長；美國 AI 投資 2027 年 7,000～7,500 億美元，受融資、政治、資安逆風而放緩。','CIe']],
+ so:['成長不衰退、起始殖利率高，支持以票息為核心的配置；GDP 分歧不大，對債市影響主要經由通膨與 Fed。','JPM 下半年放緩若成真，有利中天期公債；AI 資本支出若崩落，Fed 轉向降息、長債受惠。','雲端業者資本支出指引（每季財報）、非農就業與失業率、上游設備訂單（變壓器、冷卻）。']},
+{id:'inflation',p:[3],t:'通膨（CPI／PCE）',hl:'高峰已過、回落不夠快：核心 PCE 年底 2.4%～2.7%，回到 2% 要等到 2028～2029 年。',
+ c:'關稅效果消退、機票與能源回落、房租降溫推動通膨下行；整體通膨普遍低於核心，主因油價回落。',
+ d:'服務通膨黏性：醫療服務、金融保險不降；BofA 認為去全球化讓商品不再抵銷服務；JPM 稱再往下需「好運或勞動市場轉差」。',
+ dist:{label:'2027 核心 PCE（Q4/Q4）',g:[['較快回落（≤2.5%）',['GS','UBS','Citi'],'#006666'],['2.6%',['Barclays','BofA','MS'],'#7fb3ba'],['黏性（≥2.7%）',['JPM'],'#b3412e']]},
+ v:[['GS','核心 PCE 2.4%、核心 CPI 約 2.2%、整體 CPI 約 1.6%～1.7%；機票由 20.3% 降至 -2.4%，醫療服務 2.7%→2.8% 不降。','GSe'],
+  ['JPM','核心 PCE 2.7%、核心 CPI 2.6%、整體 CPI 2.1%；第一季核心季增年率仍 3.2%，3 月前後見頂。','JPe'],
+  ['UBS','核心 PCE 2.5%、整體 CPI 1.8%；2027 年是連續第六年高於 2%，2029 年初才回到目標。','UBe'],
+  ['Barclays','核心 PCE 2.6%、整體 CPI 第四季年增 2.4%；房租降溫已大致走完，CPI 只會緩慢回落。','BAr'],
+  ['BofA','核心 PCE 2.6%、整體 PCE 2.5%；需求帶動通膨接手，去全球化使商品不再抵銷服務；整體通膨信心偏低。','BOe'],
+  ['MS','核心 PCE 2.6%、CPI 2.1%；關稅消退與機票回落壓低約 0.5 個百分點，2028 年大致達標。','MSe'],
+  ['Citi','核心 PCE 2.4%、整體 PCE 2.2%；基礎通膨只比疫情前高約 0.5 個百分點，偏高主因 AI 電子產品、機票（約加 30bp）與醫療，工資已回到疫情前步調。','CIe']],
+ so:['通膨回落但不夠快，Fed 不能早降息，殖利率下行空間有限；利率團隊多認為中長期通膨定價偏低。','Barclays 建議做多能源避險的 2 年期損益兩平；GS 偏好 10 年期 TIPS；UBS 中立。','每月核心 PCE 中的服務分項、油價（布蘭特 100 美元附近）、關稅新措施。']},
+{id:'fed',p:[4],t:'Fed 利率路徑',hl:'升息尾聲：12 月再升一碼、第一季結束，終點 4.25%～4.75%；真正分歧在降息時點。',
+ c:'七家都預期 12 月由 3.75%～4.00% 再升一碼，2027 年第一季前完成升息循環；終點只差一碼。',
+ d:'降息時點：Citi 最早（2027 年第二季起連降三碼），GS 2027 年 11 月；JPM、UBS、MS 2028 年；Barclays、BofA 到 2028 年底前後才降。',
+ dist:{label:'首次降息時點',g:[['2027 年上半年',['Citi'],'#2e7d4f'],['2027 年底',['GS'],'#006666'],['2028 年',['JPM','UBS','MS'],'#7fb3ba'],['2028 年底前後',['Barclays','BofA'],'#b3412e']]},
+ v:[['GS','12 月、3 月各升一碼至 4.25%～4.5%，11 月開始降息至 3.25%～3.5%；情境：基準 50%、四次升息 35%、衰退 15%。','GSe'],
+  ['JPM','12 月、1 月、3 月連升至 4.5%～4.75%，「在沒有暫停理由時維護可信度」，2028 年降息兩次。','JPe'],
+  ['UBS','12 月、1 月升至 4.25%～4.5%，定位為收回 2025 年的降息；2028 年降息。','UBe'],
+  ['Barclays','12 月、1 月升至 4.25%～4.5%，核心 PCE 2.6% 太高，按兵不動至 2028 年底。','BAc'],
+  ['BofA','未來三次會議各升一碼至 4.5%～4.75%，Fed 已落後；持平至 2028 年底。','BOe'],
+  ['MS','12 月、3 月升至 4.25%～4.5%；實質中性利率升至約 1.5%，2028 年降回 3.5%～3.75%，降息空間有限。','MSe'],
+  ['Citi','12 月、第一季升至 4.25%～4.5%，第二季起每季降一碼，年底 3.5%～3.75%；經濟未過熱，若 AI 投資放緩可迅速轉向降息；但若核心 PCE 卡在 3% 附近，也可能再升數次。','CIe']],
+ so:['第一季前仍有升息與鷹派風險，上半年進場宜分批；降息預期集中 2028 年，對中天期支撐最大。','GS 與 MS 的情境顯示偏鷹風險不小（GS 35%、MS 過熱情境 20%）。','12 月 FOMC 點陣圖、華許主導下的溝通方式改變、第一季核心通膨。']},
+{id:'bs',p:[5],t:'Fed 資產負債表',hl:'華許推動縮表：MS 預期兩年約 1.5 兆，市場衝擊取決於「怎麼縮、誰來接」。',
+ c:'各家都同意大幅縮表需降低銀行準備金需求，並需財政部、監管機關配合，實際推進需要時間。',
+ d:'MS 看縮表；GS、UBS 預期準備金管理購買（RMP）重啟；JPM 視縮表為下行風險；Barclays 認為維持充足準備金、只調整組成。',
+ dist:{label:'2027 年資產負債表方向',g:[['縮表',['MS'],'#b3412e'],['購入國庫券／RMP',['GS','UBS','JPM'],'#006666'],['維持規模、調整組成',['Barclays'],'#7fb3ba'],['未涵蓋',['BofA','Citi'],'#9aa7a8']]},
+ v:[['MS','最快第一季縮表，兩年約 1.5 兆（0.6～2.5 兆）；準備金分級付息最多可降 2.5 兆需求（基準約 1 兆）；以國庫券承接衝擊有限。','MSe'],
+  ['GS','工作小組不太可能大幅縮表；第二季起每月約 250 億 RMP，資產組成可能轉向國庫券。','GSr'],
+  ['JPM','全年買入約 1,800 億國庫券；縮表（可能含 MBS）是主要下行風險。','JPf'],
+  ['UBS','年底前以每月約 100 億重啟 RMP；大幅縮表需修改支付系統與流動性規範，須跨機關協調。','UBr'],
+  ['Barclays','維持充足準備金框架，但可能改變資產組成；資產負債表檢討是 2027 年潛在催化劑。','BAr']],
+ so:['基準情境下對 5～10 年期投資級債影響有限；若改以長債承接或出售 MBS，長端與機構 MBS 承壓最大。','準備金抽過頭可能使附買回利率波動，資金面收緊。','Fed 資產負債表工作小組報告、TGA 規模、分級付息與 LCR 改革進度。']},
+{id:'fiscal',p:[6],t:'財政、債務上限與關稅',hl:'國會分治限制大型財政方案，但赤字仍約占 GDP 6%；債務上限使資金面「上半年寬鬆、下半年收緊」。',
+ c:'分治降低財政失控的尾部風險；FY27 赤字約 2.06 兆美元、占 GDP 5.9%～6.6%；2 月觸及債務上限。',
+ d:'X-date：Barclays 8 月底至 9 月初、MS 第三季末、JPM 11 月；Citi 認為夏天才觸及上限、第四季才受限；財政對成長：UBS 轉逆風、MS 中性、BofA 略負面。',
+ dist:{label:'財政對 2027 成長',g:[['轉為逆風',['UBS','Barclays'],'#b3412e'],['大致中性',['MS'],'#7fb3ba'],['略負面、可被能源抵銷',['BofA'],'#006666'],['未涵蓋',['GS','JPM','Citi'],'#9aa7a8']]},
+ v:[['Barclays','僵局對財政略偏緊縮；右尾風險是兩黨達成昂貴的赤字融資協議；2 月中下旬受限，X-date 8 月底至 9 月初。','BAr'],
+  ['JPM','2 月下旬觸頂，X-date 11 月；有效關稅率由 11.2% 升至 13.8%；上限解決後 TGA 回補至 9,000～9,500 億。','JPf'],
+  ['MS','赤字 6% 是新常態（2027 年 5.9%）；非常措施 3,000～3,500 億加現金可撐到第三季末；關稅約 10%。','MSe'],
+  ['UBS','財政貢獻由 +0.5 轉為 -0.2 個百分點；第一季觸頂。','UBe'],
+  ['BofA','FY27 赤字占 GDP 6.1%；國防增支或撤回 Medicaid 刪減可能轉為擴張，長端有急升風險。','BOc'],
+  ['Citi','FY27 聯邦赤字 2.195 兆、占 GDP 6.4%；美國在 21 國財政脆弱度評分中最差；41.1 兆上限夏天觸及、第四季才受限，民主黨可能藉此要求恢復 ACA 補貼、撤回 Medicaid 刪減。','CIe']],
+ so:['利息支出占比上升使長端要求較高期限溢價：FY2026 淨利息約 1.04 兆美元、占支出 13.9%，高於國防 11.9%。','上半年 TGA 釋出流動性、下半年回補抽走準備金，資金面先鬆後緊。','債務上限談判進度、TGA 餘額、第三季 SOFR 與聯邦基金利差。']},
+{id:'rates',p:[7],t:'殖利率與曲線',hl:'10 年期年底 4.6%～5.0%：JPM、Barclays 先升後降，GS 全年下行；長段趨陡、中段最佳。',
+ c:'2026 年殖利率上升主要來自 Fed 路徑預期；升息結束後前端回落、長端受赤字與期限溢價支撐，曲線長段變陡。',
+ d:'幅度：GS 看到 4.6%（通膨最低、降息早），Barclays、MS、Citi 5.0%（Citi 即使降息三碼也不降）；JPM、BofA 看短中段平坦。',
+ dist:{label:'10 年期 2027 年底',g:[['看多（≤4.75%）',['GS','BofA'],'#006666'],['中性（4.80%～4.95%）',['UBS','JPM'],'#7fb3ba'],['保守（5.0%）',['Barclays','MS','Citi'],'#b3412e']]},
+ v:[['GS','10 年期 4.6%、2 年期 4.10%；起始殖利率高、鷹派風險減退、避險價值回升（「更好的緩衝」）；偏好 5 年期。','GSr'],
+  ['JPM','第一季升至 5.10% 後回落，年底 4.95%；2s/5s 平坦化為「全天候交易」，5 年期附近優於 2 年期。','JPf'],
+  ['UBS','上半年約 5.0%、年底 4.80%；最後一次升息後 2s5s 平均趨平約 30bp、5s10s 與 10s30s 陡化 15～20bp。','UBr'],
+  ['Barclays','2 年期 4.5%、10 年期 5.0%、30 年期 5.4%；第一季對存續期間最不利；長期中性利率 3.50%～3.75%。','BAr'],
+  ['BofA','10 年期 4.75%；Fed 升息帶動多頭平坦，5s10s 年底降至 0bp。','BOc'],
+  ['MS','經濟報告轉述利率團隊：10 年期年底約 5.0%，2028 年底 4.75%。','MSe'],
+  ['Citi','10 年期 2027 年各季末皆 5.00%（目前 5.08%）；存續期間戰術中立、不追 11 月漲勢；前端仍有上行風險，看好中段，2s5s 趨平、5s30s 趨陡。降息三碼而 10 年期不降，隱含期限溢價上升、曲線陡化。','CIe']],
+ so:['中天期（5～10 年）兼顧票息與抗跌；超長天期受赤字、利息與可能的縮表承接壓力，普遍不被看好。','上半年殖利率偏高可作為分批進場點。','第一季 10 年期能否突破 5.10%、Fed 停止升息的訊號、期限溢價走勢。']},
+{id:'supply',p:[8],t:'公債供給',hl:'從「靠國庫券撐」轉向「中天期加發」：2027 年下半年起加碼，集中在 10 年期以內。',
+ c:'FY27～28 融資缺口約 1.6 兆美元，國庫券需求趨於飽和；上半年受債務上限限制，下半年起提高中長期公債標售。',
+ d:'時點：JPM、Barclays 8 月，UBS 5 月；長端：JPM、Barclays 維持 20／30 年期不變，UBS 小幅調降並搭配買回。',
+ dist:{label:'加發起點',g:[['2027 年 5 月',['UBS'],'#7fb3ba'],['2027 年 8 月',['JPM','Barclays'],'#006666'],['未涵蓋',['GS','BofA','MS','Citi'],'#9aa7a8']]},
+ v:[['JPM','加碼 2～10 年期；約 6,460 億需由避險基金等價格敏感買家吸收；一半淨發行是國庫券，上半年期限溢價不明顯上升。','JPf'],
+  ['UBS','5 月起分多季加碼中長期公債，長端減少並持續買回。','UBr'],
+  ['Barclays','中長期公債淨發行由 1.19 兆降至 1.03 兆，國庫券占比升至約 25%；8 月起加發，只到 10 年期，擴大買回。','BAr'],
+  ['Citi','2027 年全球主權淨發債約 3.7 兆美元，美國占 2.5 兆以上；AI 也在搶全球儲蓄，是長端殖利率上升的主因之一。','CIe'],
+  ['BofA','反方：利息支出占 GDP 創新高、長債回到 5% 以上，可能陷入「殖利率上升、赤字擴大」循環。','BOc']],
+ so:['長端供給未加重加上買回，長債不易大跌也不易大漲；中天期供給增加但 2028 年降息預期支撐較大。','2028 年加發全面發酵、縮表若以長債承接會疊加壓力。','8 月季度再融資公告、買回規模、標售得標倍數。']},
+{id:'credit',p:[9, 10],t:'公司債利差與產業',hl:'供給大但不用怕、利差窄但不貴、報酬靠票息；選債比選市場重要。',
+ c:'IG 總發行 1.9～2.4 兆美元再創紀錄，但占市場規模比重只是平均；含息殖利率約 5.8%～6.0%，報酬主要來自票息。',
+ d:'利差：JPM、UBS、BofA、Barclays 看收斂或持平，GS 看擴大至 105bp；評級：多數偏好 BBB，JPM、MS 採 AA＋BBB 槓鈴、跳過 A。',
+ dist:{label:'IG 利差方向',g:[['收斂',['JPM','UBS','BofA','MS'],'#006666'],['小幅收斂',['Barclays'],'#7fb3ba'],['擴大',['GS'],'#b3412e'],['未給點位',['Citi'],'#9aa7a8']]},
+ v:[['JPM','IG 收斂 19bp（JULI 104→90bp），總報酬 7.1%；AA 利差首度寬於 A，偏好 AA＋BBB 槓鈴；HY 違約 2.75%。','JPf'],
+  ['UBS','IG 收斂至 80bp、總報酬 7.8%；壓力情境 IG 175bp、HY 675bp；私募信貸違約升至約 7%。','UBc'],
+  ['BofA','上半年約 90bp、下半年 80bp，總報酬 8.7%；5～10 年期、BBB 優於 A；加碼銀行、AI、公用事業。','BOc'],
+  ['Barclays','95→90～95bp，總報酬 5.5%～6.0%；10 年期殖利率 4.5%～5.5% 時利差中位數約 91bp；利差擴大 25bp 時買進約四次有三次獲利。','BAc'],
+  ['GS','擴大至 105bp，超額報酬 -0.5%；AI、非 AI、槓桿尾端「三種速度」；加碼銀行、能源、醫療，減碼科技、公用事業。','GSc'],
+  ['MS','IG 91→80bp，超額報酬 1.8%、總報酬 8.3%（樂觀 65bp、悲觀 120bp）；總發行 2.4 兆再創新高但更規律、偏短天期；偏好 AA＋BBB 槓鈴優於 A，減碼 1～5 年前端，加碼公用事業與 BDC；HY 違約率升至 4.5%。','MSc'],
+  ['Citi','總發行 2.11 兆，但占存量比重由 17.8% 降至約 17.4%；科技媒體電信以外，A 到 BBB 的利差差距處於 2010 年以來低檔。','CIs']],
+ so:['核心配置 5～10 年期投資級債，BBB 為主、搭配優質 AA；BBB 要挑基本面穩、展望穩定者。','產業：航太國防、銀行多家看好；汽車、零售、食品飲料、化工、電信、REITs 普遍減碼；AI、醫療、公用事業分歧。','新發行讓價、壽險與亞洲買盤、CCC 與私募信貸違約。']},
+{id:'ai',p:[11],t:'AI 雲端業者債',hl:'評級 A+、利差接近 BBB；2027 年是現金流缺口最大、供給見頂的一年。',
+ c:'雲端業者發債由 2024 年 170 億暴增至 2026 年 2,320 億；自由現金流 2026 年轉負，缺口 2027 年見頂、2028～2029 年轉正。',
+ d:'看好方（JPM、BofA、Citi、MS）：基本面無虞、利差被供給撐寬；看淡方（GS、Barclays、UBS）：供給續增、獲利化未明，或等現金流低點再進場。',
+ dist:{label:'對雲端業者／AI 債',g:[['看好',['JPM','BofA','Citi','MS'],'#006666'],['看淡',['GS','Barclays','UBS'],'#b3412e']]},
+ v:[['Citi','美元 IG 發行 2,320→2,050 億，首度減少；利差比指數寬 73bp；類比 2021～22 年銀行發債潮，供給見頂後收斂。','CIs'],
+  ['JPM','做多雲端業者、放空其他科技；2027 年發行 2,250 億大致持平，另有資料中心與 GPU 融資約 2,250 億。','JPf'],
+  ['BofA','AI 經評級與天期調整後比指數寬 76bp，IG 最便宜；跨幣別發債 2027 年 2,600 億降至 2028 年 1,650 億。','BOc'],
+  ['GS','減碼科技：五大業者直接發債增至 4,400 億，AI 利差持續落後；獲利化是否明確是關鍵。','GSc'],
+  ['Barclays','「寬不等於便宜」：現金流 2027 下半年觸底前不追；若如期觸底即為催化劑；晶片融資集中 5 年期。','BAc'],
+  ['UBS','資金缺口擴大至逾 4,400 億；表外租賃約 3,200 億、擔保約 1,200 億；降評風險主要在 Oracle。','UBc'],
+  ['MS','取消優質雲端業者減碼、選擇性加碼長端；全球無擔保發行 4,100 億（+26%），2027 年為供給高峰；晶片融資 3,500 億（公開 IG 約 1,000 億）使發行偏向短天期；偏好雲端業者優於 AI 半導體，HY 資料中心債轉中立。','MSc'],
+  ['Citi','非投資等級債團隊：2026 年 AI 融資約 1 兆美元，公開市場已見消化不良；2027 年增量轉向基礎建設與私募信貸（占比 12%→25%），最看好電力、設備與基礎建設。','CIh']],
+ so:['若配置，以財務最穩健的大型雲端業者 5～10 年期無擔保債為主，避開 15 年以上新券與表外結構。','利差若因消息面擴大，可分批承接；這不是違約問題，而是價格波動。','第二、三季財報的資本支出指引與自由現金流、新券讓價、晶片融資發行；Citi 稱 2027 年關鍵是「基本面驗證」：生產力提升、投入資本報酬率轉正、資本支出轉為現金流。']},
+{id:'alloc',p:[12, 1],t:'情境與資產配置',hl:'以 5～10 年期投資級債為核心，BBB 為主、搭配優質 AA，上半年分批布局。',
+ c:'各家都不偏好超長天期：GS 偏好 5 年期公債，JPM 認為 10 年期公司債最平衡，Barclays 偏好中天期 BBB，BofA 建議 5～10 年。',
+ d:'評級：JPM 偏好 AA（雲端業者便宜），GS 因 AA 充斥 AI 債而偏好 BBB；HY：JPM 加碼 BB、Barclays 看好 B 級。',
+ dist:{label:'偏好天期',g:[['5 年期附近',['GS','UBS'],'#7fb3ba'],['5～10 年期',['BofA','Barclays','JPM'],'#006666'],['未涵蓋',['MS','Citi'],'#9aa7a8']]},
+ v:[['MS','五種情境：基準 45%（GDP 2.5%）、過熱 20%（3.4%）、生產力 10%（3.1%）、油價衝擊 10%（0.5%）、AI 放緩 15%（0.2%）。','MSe'],
+  ['JPM','非投資等級債報酬 8.5%，加碼 BB、中立 B、減碼 CCC。','JPf'],
+  ['Barclays','非投資等級債 360→300～330bp，總報酬 8.0%～8.5%，違約率 3%～4%。','BAc'],
+  ['UBS','預期股債相關性轉負，債券避險價值回升。','UBr'],
+  ['MS','IG 優於槓桿貸款、優於 HY；HY 偏好 BB、減碼單 B；IG 減碼 1～5 年前端、選擇性加碼長端雲端業者，預期利差曲線趨平；槓桿貸款總報酬約 9% 最高。','MSc']],
+ so:['核心：5～10 年期投資級債；收益：BB 級非投資等級債（專業投資人）；宜審慎：20 年以上超長債、CCC 與私募信貸、REITs 與汽車。','分批：JPM 預期 10 年期第一季先升至 5.10%，Barclays 認為第一季對存續期間最不利。','話術：「鎖住相對高的票息，降低長天期價格波動，作為資產配置中的穩定收益來源。」']}
+];
+
+/* ---------- numbers ---------- */
+const NUM=[
+ ['2027 GDP（%）',[2.4,1.9,2.2,2.0,2.2,2.5,2.0],1],
+ ['核心 PCE（%）',[2.4,2.7,2.5,2.6,2.6,2.6,2.4],1],
+ ['整體 CPI（%）',[1.7,2.1,1.8,2.4,2.8,2.1,null],1],
+ ['失業率 4Q27（%）',[4.2,4.2,4.3,null,4.1,4.3,4.2],1],
+ ['2028 核心 PCE（%）',[null,2.3,2.1,null,2.3,2.2,2.3],1],
+ ['Fed 終點上限（%）',[4.5,4.75,4.5,4.5,4.75,4.5,4.5],2],
+ ['10 年期年底（%）',[4.6,4.95,4.8,5.0,4.75,5.0,5.0],2],
+ ['2 年期年底（%）',[4.1,4.6,4.35,4.5,null,null,null],2],
+ ['IG 利差年底（bp）',[105,90,80,92.5,80,80,null],0],
+ ['IG 總報酬（%）',[null,7.1,7.8,5.75,8.7,8.3,null],2],
+ ['HY 利差年底（bp）',[410,365,300,315,null,310,null],0],
+ ['HY 違約率（%）',[4,2.75,1.5,3.5,2.5,4.5,null],2],
+ ['IG 總發行（兆美元）',[2.4,2.1,null,2.1,1.93,2.4,2.11],2]];
+const NOTE={'IG 利差年底（bp）':'Barclays 取 90～95bp 中點','IG 總報酬（%）':'Barclays 取 5.5%～6.0% 中點','HY 利差年底（bp）':'Barclays 取 300～330bp 中點','HY 違約率（%）':'Barclays 取 3%～4% 中點','整體 CPI（%）':'Barclays、BofA 為第四季年增率；Citi 僅有全年平均 2.7%，未列入','IG 總發行（兆美元）':'BofA 不含 GPU 融資'};
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+
+/* ---------- render overview ---------- */
+const fb=document.querySelector('.firm');
+F.forEach(f=>fb.insertAdjacentHTML('beforeend',`<button class="chip" data-f="${f}" aria-pressed="false">${f}</button>`));
+document.getElementById('keys').innerHTML=T.map((t,i)=>`<li data-s><a href="#${t.id}">${i+1}．${esc(t.t)}</a>${esc(t.hl)}</li>`).join('');
+const k=[['GDP 中位數',NUM[0]],['核心 PCE 中位數',NUM[1]],['10 年期年底中位數',NUM[6]],['IG 利差年底中位數',NUM[8]]];
+document.getElementById('kpis').innerHTML=k.map(([l,r])=>{const v=r[1].filter(x=>x!=null);return `<div class="kpi"><small>${l}</small><b>${med(v).toFixed(r[2])}${r[0].includes('bp')?'bp':'%'}</b><small class="num">區間 ${Math.min(...v)}～${Math.max(...v)}｜${v.length} 家</small></div>`}).join('');
+
+const GDP={GS:[2.3,2.4,2.5,2.4],JPM:[2.3,2.3,1.8,1.5],UBS:[1.9,2.3,2.4,2.3],Barclays:[2,2,2,2],BofA:[1.9,2.2,2.4,2.2],MS:[2.3,2.5,2.7,2.7],Citi:[2.1,2.1,1.9,1.9]};
+const NOTES={"1": ["核心訊息：2027 年不是衰退年，而是高利率環境下的慢降溫；對債券而言，起始殖利率高、票息收入厚，是主要的報酬來源。", "三大分歧預告：Fed 終點利率（JPM、BofA 最鷹派）、殖利率下行幅度（GS 最看多，MS、Barclays 最保守）、信用利差方向（GS 看擴大，JPM、UBS、BofA 看收斂，Barclays 看小幅收斂）。BofA 的總經數字取自其經濟團隊年度展望，GDP 與 core PCE 皆為 Q4/Q4。", "MS 的情境機率可說明風險分布：基準情境「韌性成長、不情願的通膨回落」45%，需求過熱 20%、AI 放緩 15%、AI 生產力提升 10%、油價與利率衝擊 10%。上行與下行情境的機率大致相當。", "比較表中 MS 的 10 年期 5.0% 是其經濟報告轉述自家利率策略團隊的預測（2028 年底降至 4.75%），不是利率團隊報告本身，引用時宜加註。", "Barclays 點位：Barclays 利率策略團隊給出 2027 年底 2 年期 4.5%、10 年期 5.0%、30 年期 5.4%，取代原先的「中立」；信用策略團隊預估 IG 利差由 95bp 小幅收斂至 90～95bp。表中 Barclays GDP 約 2.0% 為 Q4/Q4（利率展望亦稱約 2%），信用展望轉述的 2.3% 為全年成長率，口徑不同。", "**MS 五種情境完整敘述**（數字為 2027 年 Q4/Q4，失業率為年底值）", {"t": [["情境（機率）", "情境內容", "GDP（2027／2028）", "就業與失業率", "核心 PCE（2027／2028）", "Fed 利率路徑"], ["基準：韌性成長、不情願的通膨回落（45%）", "AI 投資延續、高所得族群撐住消費，勞動市場不過熱；關稅效果消退與機票回落壓低通膨約 0.5 個百分點，但能源轉嫁與 AI 帶來的價格壓力部分抵銷", "2.5%／2.7%", "每月新增約 3.5 萬；失業率 4.3%，2028 年底 4.4%", "2.6%／2.2%", "12 月、3 月各升一碼至 4.25%～4.5%，2028 年第二季起降息，2028 年底 3.5%～3.75%"], ["需求過熱（20%）", "AI 支出與高所得消費推升成長，需求外溢到就業與一般家庭消費，經濟過熱；沒有生產力提升抵銷，通膨卡在 3% 附近", "3.4%／3.0%", "每月新增逾 10 萬，2028 年約 7.5 萬；失業率 2028 年底降至 3.5%", "3.0%／2.8%", "3 月起每次會議都升息，第四季達 5.625%（2023 年高點），2028 年維持"], ["AI 生產力提升（10%）", "AI 生產力效益較大，成長超過 3%，通膨更快回到 2%，勞動市場不過熱；但成長與投資帶動中性利率上升，Fed 不降息", "3.1%／3.2%", "每月新增約 4.5 萬；失業率 2028 年底 4.1%", "2.4%／2.1%", "同基準升息兩次，之後停在 4.25%～4.5% 至 2028 年底"], ["油價與利率衝擊（10%）", "中東衝突未解，油價升至每桶 125～150 美元；Fed 為壓制整體通膨續升息，高油價加上緊縮使 2027 年底陷入溫和衰退", "0.5%／1.1%（2027 年第三季至 2028 年第一季負成長）", "2027 年每月減少約 3.4 萬；失業率 4.8%，2028 年底 5.3%", "3.0%／1.8%", "第三季前升至 5.375%，2027 年底轉向降息，2028 年底 3.125%"], ["AI 放緩（15%）", "AI 支出大幅縮減，企業投資轉弱、資產價格下跌造成負財富效果，高所得族群縮減消費後波及中低所得族群；2028 年投資回溫，但消費復甦不均", "0.2%／1.4%", "2027 年每月減少約 5.5 萬，2028 年回升至約 8.4 萬；失業率約 5.0%～5.1%，2028 年底 4.7%", "2.1%／1.8%", "12 月後停止升息，2027 年下半年快速降息至 1.375%，不需重啟量化寬鬆", "-"]]}, "對債券的意涵：MS 的情境中，需求過熱與 AI 生產力提升兩種（合計 30%）都代表利率比基準更高或更久，不利長天期債；油價衝擊與 AI 放緩兩種（合計 25%）最終都走向降息，對債券有利，但油價情境前段仍會先升息。上下兩側機率接近，支持「以票息為主、存續期間不宜過長」的配置。"], "2": ["開場框架：2027 年的美國看似處處逆風，Fed 仍在升息（終點利率 4.25%～4.75%），10 年期殖利率在 5% 附近，核心 PCE 2.4%～2.7% 仍高於 2% 目標，財政刺激也在退場（MS 估計財政對成長大致中性，UBS 認為轉為逆風）。但 AI 資本支出雖然增速放緩（市場共識由 2026 年約 86% 降到約 48%），增加的金額仍與今年相當，企業投資成長預估 7%～9%，抵銷了高利率與財政退場的拖累，讓經濟成長得以維持、不至於衰退。MS 也認為 2026 年的殖利率上升有一部分來自成長強勁，美國經濟可以承受。", "JPM 的季度路徑前高後低：上半年年化 2.3%，下半年降到 1.8% 與 1.5%，消費成長從 2.6% 放緩到 1.7%。", "GS 預估消費成長 2.2%，主要靠實質勞動所得；企業投資成長 8%，一半來自 AI；房市因可負擔性差而再度萎縮。", "AI 的真實貢獻：GS 估計對「真實」GDP 約 0.6 個百分點，但半導體投資在統計上被低估、設備多為進口，帳面只看到 0.2 個百分點；JPM 估計 AI 每年可提升生產力約 0.5 個百分點。", "UBS 認為 2027 年財政轉為逆風、利率偏高，成長小幅放緩；2028 年才因 AI 帶動的生產力而再加速。", "BofA 預估 GDP 成長 2.2%（年均 2.3%），企業投資至少強到 2027 年上半年，年底後才放緩，但不預設反轉衰退；消費受惠能源通膨回落，可抵銷略為負面的財政衝擊（OBBBA 的 Medicaid 刪減生效、關稅退款效果消退）。每月新增就業約 6 萬人，失業率持平在 4.1%。", "AI 是雙向風險（BofA）：資本支出若持續兩位數成長，會推升薪資與通膨，政策利率可能升到 5% 以上；若資本支出崩落，股市、消費與就業會一起受衝擊，衰退風險上升，Fed 轉向降息。", "MS 最樂觀（2.5%）：AI 資本支出與高所得族群的財富效果支撐成長。MS 估計六大雲端業者 2027 年資本支出 1.6 兆美元，AI 相關支出貢獻 0.9 個百分點的成長，但進口增加使淨貿易拖累約 0.6 個百分點。", "MS 與 GS 的 AI 貢獻差很大（0.9 vs 0.2 個百分點）。主要是口徑不同：GS 的 0.2 已扣除進口，MS 把進口拖累另外計算，兩者扣除進口後的差距會小很多。", "MS 的消費成長由 2.4% 放緩至 2.0%，中低所得族群先減速；每月新增就業約 3.5 萬人，低於約 5 萬人的損益兩平水準，失業率年底 4.3%。MS 估計 AI 對失業率的影響至多 0.15 個百分點。", "口徑提醒：雲端業者資本支出 1.4～1.8 兆的差距，主要來自涵蓋範圍不同，例如 JPM 引用的市場共識包含 Oracle 與 CoreWeave；企業投資成長也有 Q4/Q4 與年均之別（BofA 為年均），表格僅供比較方向與量級。", "Barclays：2027 年資本支出偏後段，55% 落在下半年、29% 在第四季；若選後資料中心審查趨嚴，較多金額暴露在風險中。最早的警訊會出現在上游，例如變壓器、開關設備、發電機與冷卻設備的新訂單與積壓訂單轉弱。", "UBS：雲端業者 2027 年投資接近 1.8 兆美元，名目成長率放緩但實質放緩較少；資本支出對成長的貢獻維持高檔但不再加速，2028 年才明顯放緩。", "就業：低聘僱、低裁員，AI 裁員潮未出現，裁員率維持低檔，薪資成長穩定在約 3.5%；各家失業率預估約 4.1%～4.3%（BofA 4.1%、JPM 4.2%、UBS 與 MS 4.3%）。", "各家 GDP 的分歧：MS 最樂觀（2.5%），看好 AI 資本支出與高所得族群消費；GS 次之（2.4%），認為通膨衝擊消退後實質所得改善；JPM 最保守（1.9%），認為 AI 資本支出熱潮成熟、財富效果減弱。"], "3": ["GS 樂觀的理由：經濟在總體層面沒有過熱，通膨預期也未失控，只要三股暫時性壓力消退，通膨就會明顯回落；關稅被最高法院判定違憲後即使以其他方式恢復，額外物價影響也很小。", "JPM 保守的理由：暫時性因素消退後，core PCE 仍會停在 2% 中高段，要再下降需要「好運或勞動市場轉差」。", "油價是關鍵變數：選後布蘭特一度跌破 90 美元，但 GS 商品團隊預期未來幾個月仍在 100 美元附近。", "整體框架：通膨「回落但不夠快」，所以 Fed 不能太早降息，殖利率下行空間也有限。", "BofA 也偏保守（2.6%）：關稅與伊朗的影響消退後，需求帶動的通膨會接手；去全球化讓商品通膨不再像疫情前那樣抵銷服務通膨，所以服務通膨要大幅放緩，core PCE 才回得到 2%。", "MS 稱 2027 年為「不情願的通膨回落」：核心 PCE 由 3.2% 降至 2.6%，整體 PCE 由 3.8% 降至 2.3%，2028 年才接近目標（2.2%）。關稅效果消退與機票價格回落約可壓低通膨 0.5 個百分點，但高油價會透過部分核心商品產生第二輪效果。"], "4": ["GS 的情境機率：三次升息後降息的基準情境 50%，四次升息、終點更高的情境 35%，Fed 偏鷹的風險不小。", "JPM 觀點總表列出聯邦基金有效利率 2027 年底目標 4.65%，與其終點利率預測一致。", "Fed 資產負債表：GS 預期內部工作小組的結論改變有限，但資產組成可能轉向國庫券。重啟準備金管理購買不是 JPM 的基準情境；UBS 則預期年底前以每月約 100 億美元重啟。", "BofA：經濟團隊預期未來三次會議各升一碼至 4.5%～4.75%，並持平至 2028 年底；10 月 PPI 偏軟、油價下跌，使一次升兩碼的機率不高。若 AI 資本支出持續兩位數成長，政策利率可能升到 5% 以上；若資本支出崩落則會轉向降息。BofA 信用團隊另認為華許（Warsh）領導下的 Fed 整體偏鴿。", "MS：12 月與 3 月各升一碼至 4.25%～4.5%，維持到 2027 年底，2028 年降回 3.5%～3.75%。降息空間有限，是因為 MS 估計實質中性利率已由不到 1% 升到約 1.5%，對應名目中性利率約 3.5%，高於 FOMC 中位數的 3.25%。", "MS 也預期華許主導的 Fed 會減少對外溝通的資訊量與頻率；資產負債表改革見「Fed 資產負債表」。", "Citi 的公司債報告轉述其經濟團隊預期 6 月才首次降息、2027 年降息三次，與六家預期續升息的方向相反。由於是轉述一句、不是 Citi 經濟展望原文，未放入比較表。"], "5": ["為什麼重要：前面談的是利率「價格」，這裡談的是 Fed 手上債券的「數量」。Fed 縮表等於少一個買家，市場要自己吸收更多債券；但影響大小取決於財政部用什麼天期補足。", "華許的立場：認為量化寬鬆持續太久、扭曲市場定價，也模糊了貨幣與財政政策的界線。MS 的基準情境假設華許能在 FOMC 取得共識，MS 自己也承認「並不容易」。", "分級付息的運作：銀行在門檻以下的準備金仍領全額 IORB，超過的部分少領 0.5～0.75 個百分點，銀行因此有誘因把多餘準備金換成國庫券。MS 估計最多可降低 1.5 兆的準備金需求，基準情境假設約 1 兆。", "與「公債供給」的連結：MS 估計若多發 1 兆國庫券，國庫券占公債比重約上升 3 個百分點，接近但低於歷史高點。這與「公債供給」章節「財政部加發集中在 10 年期以內」的看法一致；但若財政部改發長天期公債，會與既有加發計畫疊加，推升長端期限溢價，這也是本報告不建議超長天期的另一個理由。", "與「財政、債務上限」的連結：縮小 TGA 是縮表工具之一，而 2027 年債務上限期間 TGA 本來就會先降後升，兩者疊加會讓資金面更難判斷。UBS 預期 TGA 第一季約 6,000 億、第二季低點約 4,000 億，年底回到約 9,500 億。", "風險（MS）：一是主動出售 MBS，MS 給 15% 機率、每月至多 50 億；房貸策略團隊估計每月縮減 200 億會讓低票息 MBS 利差擴大約 10bp，縮減 350 億約擴大 20bp。二是準備金轉為稀缺，回購利率會大幅波動，可觀察 SOFR 相對 IORB、有效聯邦基金利率與交換利差。", "對投資人的意涵：在國庫券承接的基準情境下，對 5～10 年期投資級債影響有限；若出現 MBS 出售或長天期公債加發，機構 MBS 與長天期公債受影響最大。", "華許的動機：2011 年 Fed 推出第二輪量化寬鬆時，他辭去理事職務，此後一路反對 QE。他在 2026 年 4 月 21 日參院聽證會說，資產負債表愈大，持有金融資產的人愈受惠，降息才能讓更多人受益；龐大的資產負債表「相當沒有幫助」，也是 Fed 捲入政治的原因之一。他也主張較小的資產負債表能換取較低的短期利率。", "華許的立場與發言：提名前在華爾街日報投書稱「臃腫的資產負債表可以大幅縮減」；聽證會上說將與財政部長合作讓資產負債表變小，但要「緩慢而審慎」，並說「我們花了 18 年才造出這張大資產負債表」；2026 年 7 月 1 日在 ECB 辛特拉論壇表示看法未變，任何變動都會公開討論、讓市場充分理解後才生效，並希望以利率作為主要政策工具。", "已啟動的行動：2026 年 6 月 17 日上任後首次 FOMC 宣布成立五個專案小組，其中一個檢視資產負債表，任務包括評估現行充足準備金制度、資產組成與替代操作框架，報告預計年底前提出，是近期要觀察的事件。", "市場的保留看法：SMBC 利率策略師認為實際縮表「行不通」，因為銀行需要這個水準的準備金；史丹佛經濟學家 Duffie 認為不先降低準備金需求就縮表「行不通」；TD Securities 認為華許傾向漸進，直接賣資產的可能性低，與 MS 只給 MBS 出售 15% 機率的看法一致。", "縮小 TGA 的說明修正：TGA 餘額由財政部決定，MS 原文也指出最終決定權在財政部，因此這是需要財政部配合的選項，不是 Fed 單方面的工具。另外，MS 內文稱分級付息最多可降低約 1.5 兆準備金需求（基準約 1 兆），但 Exhibit 49 表格最大值為 2.5 兆，引用時以內文基準值為主。"], "6": ["延續期中選舉專題：「聯邦僵局、州層級阻力」的框架延續到 2027 年。Barclays 指出國會僵局下，川普會更倚賴行政命令（第二任已簽 292 項，超過第一任的 220 項），政策波動會以陣發方式出現。", "AI 政策風險：州層級阻力。新任民主黨州長所在州占規劃中資料中心容量逾三分之一，但 2027 年已開工專案影響有限，影響主要落在 2028 年以後。", "債務上限時點：JPM 預估 2 月下旬觸頂，有非常措施與龐大 TGA 可用，X-date 落在 11 月；UBS 預估第一季觸頂。若拖到下半年後段才解決，TGA 回補與資金收緊可能落在 2027 年底甚至更晚。", "Barclays 的債務上限與財政看法：債務上限約在 2 月中下旬開始受限，觸頂後資金面轉寬鬆；Barclays 預期問題會拖到最後一刻才解決，X-date 落在 8 月底至 9 月初，第三季 SOFR 與聯邦基金利率的利差可能擴大。財政方面，國會分治可限制大型黨派財政方案，立法僵局對財政略偏緊縮；主要的右尾風險是兩黨達成昂貴的赤字融資協議，透過期限溢價推高殖利率。", "TGA 機制：TGA 是財政部在 Fed 的支票帳戶。TGA 下降時錢流到民間，準備金增加；TGA 回補時準備金減少，資金面收緊。JPM 認為資金面會分成兩個階段：上限解決前平穩，下半年國庫券供給增加後可能承壓。", "油價與地緣政治：選後布蘭特一週下跌逾 16%，但美伊立場仍有距離，Barclays 認為油價仍有地緣政治的底部支撐。", "財政的雙向風險（BofA）：預估 FY27 赤字占 GDP 6.1%，2027 年財政衝擊略為負面；但國防支出增加或撤回 Medicaid 刪減，都可能讓財政轉為擴張，推高長端殖利率急升的風險。BofA 對期中選舉的看法與 GS、Barclays 一致：新任州長可能放慢資料中心建設，但法規要時間才會影響經濟。", "MS 對財政與債務上限的看法：赤字約占 GDP 6% 已是「新常態」，2027 年 5.9%；OBBBA 減稅的刺激消退，財政對成長大致中性（2026 年約貢獻 0.4 個百分點）。債務上限 2027 年 2 月觸頂，非常措施約 3,000～3,500 億美元，加上現金餘額可撐到第三季末；國會可能在年底法案中提前處理，但 MS 認為更可能成為 2027 年下半年的市場事件。", "有效關稅率分歧：JPM 估計 301 與 232 措施會把有效關稅率由 11.2% 推升到 13.8%，MS 則預期維持在約 10%。MS 預期關稅收入回升主要不是因為稅率提高。", "赤字的歷史對照：CBO 統計過去 50 年聯邦赤字平均約佔 GDP 3.8%；2024 財年 6.3%、2025 財年約 5.8%，CBO 預估 2026 財年 5.8%、2036 年升至 6.7%。投行預估 2027 年 5.9%～6.6%，比平均高 2～3 個百分點，且發生在非危機時期。", "聯邦支出結構（FY2025，總支出約 7.0 兆美元）：社會安全 1,575 億（22.5%）、Medicare 988 億（14.1%）、非國防可自由支配 980 億（14.0%）、淨利息 970 億（13.8%）、國防 893 億（12.7%）、其他強制性 773 億（11.0%）、Medicaid 668 億（9.5%）、其他健保 164 億（2.3%）。", "強制性支出與利息：CBO 估計強制性支出（含利息）佔預算比重由 2026 年 75% 升至 2036 年 80%；2026 年利息成為第三大支出，僅次於社會安全與 Medicare，每年都超過國防，2036 年幾乎是國防的兩倍；利息占稅收比重由 2021 年 9% 升至 2026 年 19%、2036 年 26%；2026 年利息占 GDP 將超過 1991 年 3.2% 的二戰後高點，2028 年超越 Medicare 成為第二大支出；CRFB 估計未來十年名目支出增加有 28% 來自淨利息。"], "7": ["起點：截至 11/20，2 年期 4.61%、10 年期 4.91%。JPM 年底點位與現值相近，即「先升後回、全年持平」。", "GS 最看多：起始殖利率高、鷹派風險減退、債券避險價值回升，構成「更好的緩衝」。", "UBS「先區間、後牛陡」：2026 年殖利率上升主要來自 Fed 路徑預期，非期限溢價衝擊。", "Barclays 改為給出點位（11/30 利率展望）：2027 年底 2 年期 4.5%、10 年期 5.0%、30 年期 5.4%。第一季對存續期間不利，Fed 仍有升息風險；第二季起風險消退，2s10s 主要靠前端利率下降而陡化，10 年期維持在 5% 附近。Barclays 認為長期中性利率約 3.50%～3.75%，高於市場定價的 3% 出頭到 3% 中段，但期限溢價下降會抵銷大部分，所以長端只小幅走高。情境：AI 投資持續退潮時 10 年期可能降至 4.25%，生產力提升則可能推升至 5.5%。", "2s/5s 平坦化：押注 5 年期殖利率相對 2 年期下降，JPM 稱為「全天候交易」。依 JPM 點位推算，2s10s 從約 30bp 到年底約 35bp，與其他三家的陡化觀點不完全衝突。", "TIPS：GS 偏好 10 年期 TIPS；UBS 中立，10 年期損益兩平通膨率目標 235bp；JPM 認為會收窄至 210～215bp（報告前後數字不一致）。", "與股票的關係：UBS 預期股債相關性轉負，建議以「資產配置中的穩定收益來源」描述，不說成優於股票。", "BofA：10 年期年底預估 4.75%，介於 UBS 與 JPM 之間；預期 Fed 升息帶動殖利率曲線「多頭平坦化」，5s10s 美債利差於年底降至 0bp。加上 JPM，已有兩家看短中段平坦，曲線陡化並非全面共識。", "MS 的經濟報告轉述其利率策略團隊預估 10 年期 2027 年底約 5.0%、與目前大致持平，2028 年底才隨 Fed 降息降到 4.75%，是六家中最保守的點位。", "MS 另以 Fed 的 FRB/US 模型說明：殖利率上升對經濟的影響取決於原因。成長預期帶動的上升影響較小，貨幣緊縮或財政疑慮帶動的影響較大；MS 認為 2026 年的殖利率上升是多種原因共同造成，美國經濟可以承受。"], "8": ["三家對長端供給的看法：JPM 認為 20 年、30 年期維持不變；UBS 認為會小幅調降並搭配買回；Barclays 估計 10 年期約當的公債供給下降約 20%。三家都指向長端供給不會明顯加重。", "例外：UBS 估計全體固定收益的存續期間供給上升至 4.29 兆，與 Barclays 方向相反。差異可能來自口徑：UBS 看全體固收，Barclays 主要看公債。", "Barclays 的供給數字：2027 年對投資人的淨發債約 1.9 兆，但中長期公債淨發行由 1.19 兆降至約 1.03 兆，增加的部分由國庫券吸收，國庫券占債務比重升至約 25%；增發從 2027 年 8 月季度再融資開始、只到 10 年期，長端標售規模不變，並擴大買回吸收長端供給。需求以前端與中段最強，但邊際買家對價格更敏感。", "需求拆解（JPM）：Fed 1,800 億（全為國庫券）、外資 5,500 億（偏短天期）、銀行 1,000 億、退休金與保險 1,000 億、共同基金與 ETF 3,000 億、貨幣基金 2,500 億。", "全球面：JPM 資金流向團隊估計 2027 年全球債券供需平衡改善約 4,000 億美元，依歷史關係推算全球綜合債指數殖利率約下降 20bp。", "與「財政、債務上限」的連結：長端供給壓力有限但赤字仍高，所以長債「不易大跌、也不易大漲」。", "反方風險（BofA）：聯邦利息支出占 GDP 已是歷史新高，長天期美債殖利率又回到 5% 以上，市場可能陷入「殖利率上升、赤字擴大」的惡性循環；即使沒有新的刺激，也可能出現「債券義勇軍」式的拋售。這是五家中唯一明確警告長端殖利率可能急升的觀點，可作為「期限溢價不易急升」的對照。"], "9": ["各家指數不同（JPM 用自家 JULI 指數，現值 104bp；GS 現值 91bp），只能比較方向與幅度；違約率口徑也不同（JPM 面額加權、GS 12 個月滾動）。", "看收斂的理由（JPM）：殖利率今年上升近 1 個百分點，起始利差為 2023 年以來最寬，需求強、基本面穩，2026 年是連續第五年升評多於降評。", "看擴大的理由（GS）：大量發行需求在爭奪資金，總經一穩定就會被大量供給消化；市場分成 AI 發行人、非 AI 發行人、槓桿融資尾端三種速度。", "發行量：JPM 與 Barclays 預估 2.1 兆，GS 預估 2.4 兆，報告未說明口徑。Barclays 12/2 信用展望維持總發行 2.1 兆（年增 10%），並估淨發行 1.2 兆（年增 23%），兩者皆創紀錄（含 144A）。", "UBS 壓力情境：AI 不如預期時，IG 擴大至 175bp、非投資等級債擴大至 675bp。", "Barclays 看法：利差與利率都大致持平，報酬主要來自票息，全年利差區間 75～125bp。含息殖利率約 5.8%～6.0%，可持續吸引壽險、散戶與亞洲買盤；但發行再創紀錄、AI 集中度升高，限制收斂空間。2003 年以來，10 年期公債殖利率在 4.5%～5.5% 時，IG 利差中位數約 91bp、區間很窄，所以目前利差雖偏緊，在這個利率水準下並不貴。Barclays 建議逢利差擴大買進：歷史上在利差擴大 25bp 時買進，約四次有三次獲利，例外是 2007 年。", "Barclays 非投資等級債：利差由 360bp 收斂至 300～330bp，總報酬 8.0%～8.5%、超額報酬 3.0%～3.5%，違約率 3%～4%（發行人加權）。", "JPM 非投資等級債建議：加碼 BB、中立 B、減碼 CCC；2027～2029 年到期量中 46% 為 B3 以下評級。", "BofA 是唯一預期供給減少的一家：不含 GPU 融資的總發行從 2.1 兆降至 1.93 兆（-8%），因 AI 增加的供給會被併購與銀行發債減少抵銷，部分發行也會轉向歐元市場；若加計 GPU 融資（可能再多 1,000 億美元以上），則與 2026 年持平。", "BofA 看收斂的理由：AI 是 IG 最便宜的產業，2027 年 AI 不確定性下降後，資金將從偏貴的防禦型產業轉向 AI 債；但上半年需求會比 2026 年弱，因利率波動升高、AI 不確定性仍在。", "BofA 違約率約 2.5% 引自其非投資等級債與貸款團隊，與 JPM、GS 的口徑可能不同。", "Citi 的供給觀點：2027 年總發行約 2.11 兆（+6%），金額再創新高，但占市場規模的比重從 17.8% 小降到約 17.4%。Citi 認為投資人看的是新供給相對存量的變化，2026 年由 14.7% 跳升到 17.8% 才是真正的衝擊，2027 年反而是供需技術面轉好。這與 JPM「占市值比重只是平均水準」的看法一致。", "Citi 的淨發行：2027 年到期量 7,640 億美元，低於 2026 年初約 9,000 億，所以淨發行反而從略高於 9,000 億升到約 1 兆。供給來源也更分散，包括公用事業（2026 年發行約 1,500 億，混合債比重上升）、外資銀行（2026 年創紀錄約 3,100 億）與併購融資。", "墮落天使風險（Citi）：依目前信評展望推算，約 390 億投資級債可能被降到非投資等級，只有 160 億可能升上來，淨約 250～300 億。負向展望集中在科技媒體電信（1,566 億）與公用事業（837 億），但多數評級離門檻還遠。", "中段評級利差偏窄（Citi）：科技媒體電信以外，純 A 與 A/BBB 混合、A/BBB 混合與 BBB1～2 之間的利差差距，處於 2010 年以來第 10、第 15 百分位，萬一降評，緩衝很小。這提醒「偏好 BBB」的共識需要逐檔挑選，不宜全面拉低評級。", "A 級最不划算（JPM）：AA 級利差自 8 月起比 A 級還寬，為 JPM 指數史上首見；2022 年 3 月 Fed 開始升息以來，AA 平均比 A 窄 26bp。原因是 AA 級大型雲端業者大量發債。BBB 比 A 寬約 40bp，接近同期中位數 39bp。JPM 因此建議 AA 加 BBB 的槓鈴配置，勝過 A 級。JPM 與 Citi 比較的期間與口徑不同，合理解讀是整體 BBB 的利差補償正常，但最靠近 A 的高評級 BBB 與混合評級補償偏薄：要品質選 AA，要收益選基本面穩健的 BBB。"], "10": ["航太國防：Barclays 指出商用航太需求高於受限的供給，國防支出維持高檔，信用品質持續改善。BofA 未給評等，但其評價圖顯示航太國防是 IG 中相對指數最貴的產業。", "銀行：GS 看好往資本結構下層移動（混合債、銀行次順位債）；BofA 偏好美國大型銀行，看淡歐洲外資銀行，理由是歐洲成長較弱、法國選舉與能源風險，而利差並未反映。JPM 則加碼外資銀行，選擇發行人時需注意此分歧。", "REITs：Barclays 認為利差已在十年來最窄，再超越大盤的空間有限。", "AI 科技（看淡方）：GS、Barclays 與未列入表格的 UBS 皆減碼，理由是創紀錄供給與指數集中度上升，發行人需給出更大的利差讓步。", "Barclays 最新配置：仍減碼科技、加碼 BDC，偏好金融優於工業；評級與天期上偏好中天期 BBB，10 年期這個點的票息加滾動收益最好，5 年期偏貴。", "AI 科技（看好方）：JPM 指出大型雲端業者平均評級 A+，利差卻已擴大至 164bp、只比 BB 級窄 81bp。BofA 估計 AI 經評級與天期調整後比指數寬 76bp，是 IG 最便宜的產業，預期 2027 年不確定性下降後資金將回流。Barclays 加碼的媒體娛樂包含 Meta（利差 197bp 為全市場最寬），本質上也是相同的評價判斷。", "醫療：GS 認為醫療具防禦性且 AI 曝險有限；BofA 則認為醫療與消費品是偏貴的防禦產業，AI 不確定性下降後資金會從這裡轉出。兩派看法其實是同一件事的兩面。", "能源：GS 加碼的理由是油價高於多數發行人的損益兩平點；Barclays 則將能源全數減碼。Barclays 減碼的產業多數利差處於歷史偏窄位置，偏向相對價值判斷；GS 較看重基本面與防禦性。", "公用事業：BofA 加碼，報告提到 AI 帶動用電需求，使公用事業發債與混合債大增；GS 則將 IG 公用事業調降至減碼，與先前期中選舉專題看好公用事業的方向不同，選債時需留意。", "Citi 未給產業評等，但認為大型雲端業者的利差在供給高峰明確後有收斂條件，可列為 AI 分歧中看好方的補充，細節見「AI 雲端業者債」。"], "11": ["發債歷程：雲端業者發債 2022 年 380 億、2023 年 140 億、2024 年 170 億，2025 年升到 930 億，2026 年 2,320 億（約 2.5 倍）；JPM 預估 2027 年 2,250 億大致持平，另有資料中心與 GPU 融資約 2,250 億。", "自由現金流轉負：GS 指出雲端業者整體在 2026 年第三季回報負的自由現金流；Barclays 統計第三季合計約 -540 億。BofA：Amazon、Alphabet、Meta 三家 2027 年自由現金流的市場共識，由 2 月的 +910 億一路下修到 11 月的 -1,600 億。", "「明年好轉」要說精確：公開市場的無擔保公司債見頂——Citi 預估美元投資級債由 2,320 億降到 2,050 億，為 AI 融資潮以來首次減少；JPM 2,250 億大致持平；Barclays 各幣別合計由約 3,250 億降到 2,850～3,000 億。但整體融資需求仍增加——Citi 估六大業者各管道合計最高約 3,800 億，GS 預估五大業者直接發債增至 4,400 億（假設資本支出 35% 靠舉債），UBS 估資金缺口擴大到逾 4,400 億。宜說成「傳統雲端業者公司債供給見頂，融資需求轉向其他管道」。", "壓力在 2027 年見頂：Barclays 預期雲端業者自由現金流在 2027 年下半年觸底，是「關鍵檢驗」；Citi 估赤字由 2026 年 -1,410 億擴大到 2027 年 -3,400 億見頂，2029 年轉正；BofA 認為 2027 年是負自由現金流最大的一年，2028 年赤字縮小約 70%、2029 年轉正，五大業者跨幣別發債由 2027 年 2,600 億降到 2028 年 1,650 億。", "AI 營收追上投入：Barclays 引用其網路產業分析師的假設性估算，AI 總營收由 2026 年 1,350 億、2027 年 3,640 億增至 2028 年 7,090 億；2028 年資本支出持平而 AI 營收近乎翻倍，自由現金流 2028 年轉正。UBS 估雲端業者長期現金流投資報酬率（HOLT CFROI）在十幾到接近 20%，融資壓力會先出現在高收益的業者，而不是投資級核心。", "2021～22 年銀行發債潮類比：Citi 認為最接近的前例是 2021～22 年銀行發債潮——銀行在 4～12 年期的發行占比由不到兩成翻倍到四成以上，利差由比非銀行寬 15bp 擴大到寬 80bp，供給放緩後才回歸正常。這次更好消化：雲端業者占指數約 5.4%（當年六大銀行約 11%），且現金流缺口有明確終點。雲端業者目前比指數寬 73bp、平均評級 A+ 以上，供給高峰明確後利差有收斂條件。差異：銀行是依規定發債，雲端業者發債可自行決定，AI 營收若超預期反而可能加速發債。JPM 結論一致：2027 年發債見頂後雲端業者利差會逐步向市場收斂，建議做多雲端業者、放空其他科技債。", "Figure 7 怎麼看：Citi 每年把六大業者分成自由現金流為正與為負兩組，各自加總（綠為正、紅為負，淺色為共識預估），不是互相抵銷後的淨額。例如 2027 年正的一組合計 +291 億、負的一組 -3,404 億，合計約 -3,113 億；2029 年只剩正值 2,353 億，代表各家都轉正。Citi 內文的「赤字 -1,410 億 → -3,400 億」指的是負的那一組。", "尾部風險整理：① 低點一直往後延——資本支出再上修、營收落後，市場要再消化一輪供給；② 表外負債——除約 5,600 億帳上負債，另有約 3,200 億租賃義務、約 1,200 億雲端業者擔保，以及近 2,000 億半導體業者擔保與殘值保證；③ 信評——降評風險主要在 Oracle，SpaceX 與 Meta 可能被降一級；④ 指數集中與傳導——AI 生態系占投資級指數存續期間加權利差（DTS）約 14%，與金融海嘯後六大銀行相當，衝擊會經由指數集中、流動性與連鎖效應擴散；⑤ 政策——約 80% 資料中心計畫位於民主黨州長的州，德州新任州長支持暫停建設，建設會變慢、變貴但不會停。Barclays 強調這不是違約問題，雲端業者的資產負債表承受得起挫折。", "GS 與 Barclays 對雲端業者的另外評論：Barclays 的減碼是時點判斷——自由現金流接近低點前不需要追 AI 利差（「寬不等於便宜」），但若 2027 年下半年如期觸底，就是融資需求見頂、利差反轉的催化劑；建議依發行人與天期精挑，不透過指數曝險。GS 偏結構性看淡：預估 AI 相關利差持續落後大盤、直接發債續增；AI 投資獲利化是否明確是關鍵；長期擔保負債會撐住長天期利差，近期 AI 債長端利差變平「過頭了」；並因 AA 級充斥 AI 債而偏好 BBB，與 JPM 偏好 AA 相反。", "市場消化已有壓力（Citi）：新發行普遍表現不佳，投資人預期後面還有更便宜的新券，因此不急著買。Amazon 7 月 250 億美元的發行只有 1.6 倍認購（一般 3.5～4 倍）；Microsoft、Oracle、Meta 近期新券的發行讓價達 17.5～33bp。", "融資來源多元化：2026 年六大雲端業者 AI 相關融資約 4,130 億（2025 年約 1,420 億），其中非美元發行約 970 億、資料中心融資約 520 億、晶片融資約 320 億。非美元融資占比由 2025 年約 14% 升到 2026 年約 29%。BofA 也預期部分發行會轉向歐元市場。", "外資需求（Citi）：外資約吸收美國公司債淨供給的 45%，對科技業的配置由 17% 提高到 33%，但避開 BBB 級科技媒體電信債，也減碼 15 年以上天期。科技業 10s30s 曲線比非科技陡約 15bp。", "表外融資的風險：資料中心與 GPU 專案融資由 2025 年約 335 億增至 2026 年約 840 億。QTS Fayetteville 案發行後利差擴大超過 100bp，同期承租方 Microsoft 只擴大約 22bp；標普已將 Meta 及相關融資案的展望調為負向。", "晶片融資移往指數外：2027 年 AI 融資的增量多數來自指數外的晶片融資，而非傳統雲端業者無擔保公司債；這類融資天期較短、集中在 5 年期，Barclays 因此認為 5 年期偏貴、會承壓。AI 相關信用債的利差比指數寬約 45bp；若雲端業者自由現金流提前改善，或更多融資移到指數外，AI 信用可受惠。", "與 2001～02 年電信泡沫比較：當時科技媒體電信的超額利差擴大約 190bp，且伴隨信用品質惡化；這次只擴大約 36bp，信用品質仍佳（Citi）。", "反方風險：雲端業者的發債是可以自己決定的，若 AI 營收優於預期，發行可能再加速；若 AI 營收不如預期，則信用壓力會上升。Citi 也提醒下一波 AI 相關供給可能來自「採用 AI 的企業」，軟體業利差已由年初約 65bp 擴大到約 99bp。", "對產品的意涵：若要配置，以財務最穩健、評級 AA 級的大型雲端業者 5～10 年期為主，避開 15 年以上長天期新券與表外結構型融資；既有部位不必因利差擴大而急著調整。"], "12": ["為何選 5～10 年：四家都不偏好超長天期。GS 偏好 5 年期公債；JPM 認為 10 年期公司債在總報酬與抗跌性之間平衡最好；UBS 偏好中前段天期；Barclays 偏好中天期 BBB，認為 10 年期的票息與滾動收益最好、5 年期偏貴；BofA 同樣建議 5～10 年、BBB 優於 A，認為在利差持平或溫和擴大時都能勝過指數。取交集為 5～10 年。", "為何分批布局：JPM 預期殖利率第一季先升至 5.10%，GS 預期利差 2027 年逐季擴大，UBS 預期上半年波動、年底收斂；Barclays 認為第一季對存續期間最不利，並建議利差擴大時逢低買進；幾種情境都指向上半年可能出現較好的進場點。", "大型科技債：先前期中選舉專題列為核心，這次因各家看法分歧改為搭配。既有部位不一定要調整；新增配置時，建議以財務最穩健的大型雲端業者為主，避開長天期新券。", "建議話術：「2027 年利率仍在相對高檔，投行普遍預期殖利率先震盪、後回落。以 5～10 年期的投資級債為核心，可以鎖住相對高的票息，同時降低長天期的價格波動；在股市波動時，也能為資產配置提供穩定的收益來源。」", "Citi 補強天期與評價：長天期是雲端業者供給的壓力點，外資也在減碼 15 年以上；雲端業者利差比指數寬 73bp，供給見頂後有收斂條件（見「AI 雲端業者債」）。", "MS 補充的風險：Fed 縮表若改由長天期公債承接，或出售 MBS，長端與機構 MBS 承壓最大（見「Fed 資產負債表」），與避開超長天期的建議方向一致。"]};
+const FIRMRE={GS:/\bGS\b|高盛/,JPM:/JPM/,UBS:/UBS/,Barclays:/Barclays/,BofA:/BofA/,MS:/\bMS\b/,Citi:/Citi/};
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const tb=(rows,cls='')=>`<div class="scroll"><table class="${cls}"><thead><tr>${rows[0].map((c,i)=>`<th${i?' class="n"':''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td class="n${/^\+|加碼/.test(c)?'':''}">${esc(c)}</td>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const boxF=(...a)=>box(...a).replace('class="xt"','class="xt full"');
+const box=(cap,inner,src)=>`<div class="xt" data-s><p class="cap">${esc(cap)}</p><div class="bd">${inner}</div>${src?`<p class="src">${esc(src)}</p>`:''}</div>`;
+const hbars=(d,unit,max)=>d.map(([l,v])=>`<div class="hb" data-tip="<b>${esc(l)}</b>：${v.toLocaleString()}${unit}"><span>${esc(l)}</span><i class="${v<0?'neg':''}" style="width:${Math.abs(v)/max*100}%"></i><span class="v">${v.toLocaleString()}${unit}</span></div>`).join('');
+const rate=v=>/^加碼|^雲端加碼|^美銀中立／外銀加碼|^器材加碼/.test(v)?'up':/^減碼|^煉油減碼|^食品中立／飲料減碼/.test(v)?(v.startsWith('食品')?'mid':'dn'):/中立/.test(v)?'mid':'';
+const SECT=[["銀行","加碼","美銀中立／外銀加碼","―","加碼","―"],["金融公司／BDC","中立","加碼","加碼","―","加碼"],["航太國防","加碼","加碼","加碼","―","―"],["製藥","加碼","加碼","中立","減碼","―"],["醫療服務／器材","加碼","器材加碼／服務中立","減碼","減碼","―"],["能源（上、中游）","加碼","中立","減碼","―","―"],["煉油、油服","未單列","減碼","煉油減碼／油服中立","―","―"],["公用事業","減碼","中立","中立","加碼","加碼"],["科技／AI","減碼","雲端加碼／其他中立","減碼","加碼","雲端加碼（長端、選擇性）"],["媒體娛樂","減碼","減碼","加碼","―","―"],["有線與衛星電視","中立","減碼","中立","―","減碼（HY）"],["電信","中立","減碼","減碼","減碼","減碼（HY）"],["消費品","中立","減碼","中立","減碼","―"],["汽車","減碼","減碼","中立","―","―"],["化工","中立","減碼","減碼","―","―"],["零售","減碼","減碼","中立","―","中立（HY）"],["食品飲料","減碼","減碼","食品中立／飲料減碼","―","―"],["菸草","―","加碼","減碼","―","―"],["REITs","減碼","中立","減碼","―","―"]];
+const sectT=`<div class="scroll"><table><thead><tr><th>產業</th><th>GS</th><th>JPM</th><th>Barclays</th><th>BofA</th><th>MS</th></tr></thead><tbody>${SECT.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${rate(v)}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const EX={
+macro:[
+ boxF('GDP 各項拆解（2027 年 Q4/Q4，%）',tb([['項目','GS','JPM','UBS','BofA','MS','Citi'],['實質 GDP','2.4','1.9','2.2','2.2','2.5','2.0'],['消費（C）','2.1*','1.7','2.2','2.0*','2.0','2.3'],['企業投資','7.5*','8.3','9.1','4.9*','6.9','5.0'],['─ 設備','10.5*','11.0','15.3','6.6*','9.2','―'],['─ 建築','4.0*','2.4','2.6','1.0*','1.0','―'],['─ 智慧財產','6.0*','7.7','5.6','5.0*','7.2','―'],['住宅投資','-0.5*','1.2','-3.2','-1.9*','0.0','-2.2'],['政府支出（G）','聯邦 2.0*／地方 1.0*','1.5','0.3','0.9*','3.0','0.7'],['出口','―','3.2','3.4','2.9*','2.1','3.0'],['進口','―','10.0','7.7','4.2*','5.1','5.1'],['淨出口貢獻（百分點）','拖累','-1.2','-0.8','約 -0.3*','-0.6','―'],['存貨貢獻（百分點）','正貢獻','+0.4','+0.2','約 +0.3*','+0.1','―']])+'<p class="note">* 為依該行季度預測推算（GS 年度欄除 GDP 外為全年平均、BofA 年度欄為全年平均）。GS 淨出口與存貨只給金額：實質逆差 1.38 兆→1.55 兆、存貨投資 320 億→650 億（2017 年幣值）。Barclays 未提供美國 GDP 各項拆解。</p><div class="xp"><p><b>消費（C）</b>：普遍放緩到 2% 左右。JPM 最弱（1.7%），認為 AI 股票帶來的財富效果明年不會那麼強；UBS 認為股市財富效果仍撐著約占 GDP 68% 的消費，給 2.2%。</p><p><b>企業投資</b>：2027 年成長主引擎，設備投資普遍兩位數，UBS 最高（15.3%）。BofA、Citi 看下半年明顯減速，BofA 季增年率由第一季 6.3% 降到第四季 2.9%，第四季對第四季僅約 4.9%，為各家最低。</p><p><b>住宅投資</b>：高房貸利率下多數衰退或持平，UBS 最悲觀（-3.2%），只有 JPM 看小幅正成長（1.2%）。</p><p><b>政府支出（G）</b>：分歧最大。MS 3.0% 偏高；UBS 僅 0.3%，因聯邦支出削減、財政由助力轉為拖累；BofA、Citi 不到 1%。</p><p><b>淨出口（NX）</b>：AI 設備大量靠進口，投資越強進口越多。JPM 預估進口 +10%、淨出口拖累 1.2 個百分點為各家最大，是其企業投資強、GDP 卻最低（1.9%）的主因。</p><p><b>存貨</b>：各家都給小幅正貢獻，約 0.1～0.4 個百分點。</p><p>各家 GDP 的差距主要不在消費，而在企業投資減速速度（決定 BofA、Citi 偏低）與淨出口拖累程度（決定 JPM 偏低）。</p></div>',''),
+ box('AI 資本支出與企業投資（2027）',tb([['投行','資本支出','企業投資'],['GS','年化 1.4 兆','+7.5%†'],['UBS','近 1.8 兆','+9.1%'],['MS','1.6 兆','+6.9%'],['JPM','約 1.7 兆','+8.3%'],['BofA','―','+4.9%†'],['Citi','約 1.4 兆*','+5.0%']]),'* 為報告引用的市場共識，非該行自家預估。企業投資統一為 Q4/Q4；† 為依該行季度預測推算（GS 內文寫 8%、總表全年平均 8.5%；BofA 原列全年平均 7.0%）；Citi 為 4Q27 年增。資本支出涵蓋範圍不同（如是否含 Oracle、CoreWeave），僅比較量級；JPM 為雲端業者資本支出自家預估 1.706 兆（2026 年 0.914 兆，+87%；含 Oracle、CoreWeave、SpaceX），其信用團隊口徑的 AI 資本支出約 1.4 兆，差異主要來自 SpaceX 與方法不同；JPM 企業投資中設備投資 +11%。'),
+ box('逐季 GDP 與年底失業率',tb([['投行','1Q27','2Q27','3Q27','4Q27','Q4/Q4','失業率 4Q27'],...Object.entries(GDP).map(([f,v])=>[f,...v.map(x=>x.toFixed(1)),NUM[0][1][F.indexOf(f)].toFixed(1),{GS:'4.2',JPM:'4.2',UBS:'4.3',Barclays:'―',BofA:'4.1',MS:'4.3',Citi:'4.2'}[f]])]),'季增年率（%）；失業率為各家總表 2027 年第四季值，Barclays 未提供。')],
+inflation:[
+ box('GS 核心 PCE 分項：誰在拉低、誰不降',`<div class="scroll"><table><thead><tr><th>分項</th><th class="n">權重</th><th class="n">2026/12</th><th class="n">2027/12</th><th class="n">貢獻</th><th>說明</th></tr></thead><tbody>${[["核心 PCE","100.0","3.2%","2.4%","-0.80","整體"],["核心商品","24.3","2.0%","0.8%","-0.29","關稅效果消退"],["　影音與電腦","2.4","8.2%","4.7%","-0.08","AI 漲價壓力減輕"],["　藥品與醫療用品","3.8","-4.0%","-1.6%","+0.09","跌幅收斂，推升通膨"],["核心服務","75.7","3.6%","2.9%","-0.51","整體"],["　住房","17.6","3.2%","2.4%","-0.15","房租降溫"],["　機票","1.2","20.3%","-2.4%","-0.27","油價回落，降幅最大"],["　醫療服務","19.4","2.7%","2.8%","+0.01","權重最大且不降"],["　金融服務與保險","9.1","5.0%","4.7%","-0.03","維持高檔"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n ${r[4].startsWith('+')?'dn':'up'}">${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>`,'貢獻為百分點，綠色為拉低通膨、紅色為推升。'),
+ box('四種通膨指標（2027 年）',tb([['投行','整體 CPI','核心 CPI','整體 PCE','核心 PCE','2028 核心 PCE','回到 2%'],['GS','約 1.6～1.7','約 2.2','―','2.4','―','未說明'],['JPM','2.1','2.6','2.4','2.7','2.3','2028 年仍偏高'],['UBS','1.8','2.5','2.1','2.5','2.1','2029 年初'],['Barclays','2.4*','―','―','2.6','―','未說明'],['BofA','約 2.8*','約 2.8','2.5','2.6','約 2.3','2028 年底前仍偏高'],['MS','2.1','2.4','2.3','2.6','2.2','2028 年大致達標'],['Citi','2.7（全年）','―','2.2','2.4','2.3','2028 年約 2.3%']]),'Q4/Q4（%）；* 為第四季年增率。')],
+fed:[
+ boxF('升息時點、終點與首次降息',tb([['投行','升息時點','終點利率','首次降息'],['GS','12 月、3 月','4.25–4.5%','2027 年 11 月'],['JPM','12、1、3 月','4.5–4.75%','2028 年'],['UBS','12 月、1 月','4.25–4.5%','2028 年'],['Barclays','12 月、1 月','4.25–4.5%','2027 年不降'],['BofA','12、1、3 月','4.5–4.75%','2028 年底前不降'],['MS','12 月、3 月','4.25–4.5%','2028 年'],['Citi','12 月、第一季','4.25–4.5%','2027 年第二季（年底 3.75%）']]),''),
+ box('GS 情境機率',hbars([['基準：三次升息後降息',50],['四次升息、終點更高',35],['衰退',15]],'%',60),''),
+ box('MS 情境機率',hbars([['基準：韌性成長',45],['需求過熱',20],['AI 放緩',15],['AI 生產力提升',10],['油價與利率衝擊',10]],'%',60),'')],
+bs:[
+ box('降低準備金需求的改革（十億美元）',tb([['改革','最小','最大'],['縮小財政部 TGA 帳戶','170','340'],['附買回協議','0','300'],['準備金分級付息','250','2,500'],['LCR 與 ILST 改革（含貼現窗口）','200','1,000'],['合計（扣除重複計算）','620','2,500']]),'MS 內文以分級付息基準約 1 兆、最多約 1.5 兆為準。'),
+ box('2027 年 Fed 資產負債表動作',tb([['投行','基準','規模'],['MS','縮表（最快第一季）','兩年約 1.5 兆（0.6～2.5 兆）'],['GS','RMP（第二季起）','每月約 250 億'],['JPM','買入國庫券','全年約 1,800 億'],['UBS','年底前重啟 RMP','每月約 100 億'],['Barclays','維持充足準備金','調整資產組成']]),'')],
+fiscal:[
+ box('FY2026 聯邦支出結構預估（十億美元）',hbars([['社會安全',1666],['Medicare',1063],['淨利息',1039],['非國防可自由支配',996],['其他強制性',955],['國防',885],['Medicaid 等',845]],'',1700)+'<p class="note">合計約 7.45 兆；淨利息占 13.9%、國防占 11.9%。</p>',''),
+ box('債務上限時點',tb([['投行','觸頂','X-date／撐到'],['JPM','2 月下旬','11 月'],['Barclays','2 月中下旬','8 月底至 9 月初'],['MS','2 月','第三季末'],['UBS','第一季','―'],['Citi','夏天觸及 41.1 兆','第四季才受限']]),'MS 估非常措施 3,000～3,500 億美元。UBS 預期 TGA 第一季約 6,000 億、第二季低點約 4,000 億、年底約 9,500 億。'),
+ box('赤字與關稅',tb([['項目','數值','來源'],['FY27 赤字占 GDP','5.9%～6.6%','MS 5.9%、BofA 6.1%等'],['FY27 赤字金額','約 2.06 兆美元','投行展望'],['過去 50 年平均赤字','約 3.8% GDP','CBO'],['有效關稅率','11.2%→13.8%','JPM'],['有效關稅率','約 10%','MS'],['FY27 聯邦赤字','2.195 兆（6.4% GDP）','Citi'],['財政脆弱度','21 國中最差','Citi']]),'')],
+rates:[
+ box('逐季殖利率點位：2 年／10 年／30 年（%）',tb([['投行','1Q27','2Q27','3Q27','4Q27'],['GS','4.65/4.90/5.25','4.50/4.80/5.20','4.30/4.70/5.15','4.10/4.60/5.10'],['JPM','4.90/5.10/5.40','4.85/5.05/5.35','4.75/5.00/5.35','4.60/4.95/5.35'],['UBS','4.65/5.00/5.40','4.60/4.95/5.35','4.50/4.90/5.30','4.35/4.80/5.30'],['Barclays','4.95/5.10/5.40','4.85/5.10/5.40','4.70/5.05/5.40','4.50/5.00/5.40'],['Citi','―/5.00/―','―/5.00/―','―/5.00/―','―/5.00/―']]),'Citi 僅提供 10 年期。起點 11/20：2 年期 4.61%、10 年期 4.91%。'),
+ box('年底 2s10s 與曲線觀點',tb([['投行','2s10s 年底','曲線觀點'],['GS','50bp','長段陡化'],['JPM','35bp','2s/5s 平坦化（全天候交易）'],['UBS','45bp','先區間、後牛陡；5s10s、10s30s 陡化'],['Barclays','50bp','2s10s 靠前端下降而陡化'],['BofA','―','多頭平坦，5s10s 降至 0bp'],['Citi','―','中段較佳；2s5s 趨平、5s30s 趨陡']]),'2s10s 由各家點位計算。'),
+ box('TIPS 與避險',tb([['投行','看法'],['GS','偏好 10 年期 TIPS'],['UBS','中立，10 年期損益兩平目標 235bp'],['JPM','收窄至 210～215bp（報告前後不一）'],['Barclays','做多能源避險的 2 年期損益兩平']]),'')],
+supply:[
+ box('三家公債供給預測',tb([['項目','JPM','UBS','Barclays'],['加發起點','2027 年 8 月','2027 年 5 月','2027 年 8 月'],['加發天期','2～10 年期','中長期公債分多季逐步加碼','10 年期以內'],['20、30 年期','維持不變','小幅調降並搭配買回','維持不變並擴大買回'],['長端供給看法','上半年期限溢價不明顯上升','全體固收存續期間供給升至 4.29 兆','10 年期約當公債供給降約 20%']]),''),
+ box('JPM：2027 年公債需求拆解（億美元）',hbars([['外資',5500],['共同基金與 ETF',3000],['貨幣基金',2500],['Fed',1800],['銀行',1000],['退休金與保險',1000]],'',5500)+'<p class="note">缺口約 6,460 億需由避險基金等價格敏感買家吸收；Fed 全為國庫券、外資偏短天期。</p>','')],
+credit:[
+ box('IG／HY 主要預測',tb([['項目','GS','JPM','UBS','Barclays','BofA','MS','Citi'],['IG 總發行','2.4 兆','2.1 兆','―','2.1 兆','1.93 兆*','2.4 兆','2.11 兆'],['IG 利差（bp）','91→105','104→90','90→80','95→90~95','94→80','91→80','―'],['IG 總報酬','―','7.1%','7.8%','5.5~6.0%','8.7%','8.3%','―'],['HY 利差（bp）','337→410','378→365','325→300','360→300~330','―','337→310','―'],['HY 違約率','約 4%','2.75%','1.5%','3~4%','約 2.5%','4.5%','―']]),'* 不含 GPU 融資。指數不同（JPM 用 JULI），僅比較方向；違約率口徑不同。'),
+ box('產業評等對照',sectT+'<p class="note">綠：加碼；紅：減碼；灰：中立。</p>','MS 的電信、有線、零售為 HY 觀點；UBS 未給完整產業表。')],
+ai:[
+ box('JPM：雲端業者歷年發債（十億美元）',hbars([['2022',38],['2023',14],['2024',17],['2025',93],['2026',232],['2027F',225],['2027F 資料中心／GPU',225]],'',240),''),
+ box('雲端業者自由現金流與融資（十億美元）',tb([['項目','2026','2027','2028～29'],['Citi 六大業者 FCF 赤字','-141','-340（見頂）','2029 年轉正'],['BofA 三家 FCF 共識（2027）','―','+91 → -160（2 月→11 月下修）','2028 赤字縮小約 70%'],['美元 IG 發行（Citi）','232','205','―'],['Barclays 各幣別發行','約 325','285～300','―'],['資料中心與 GPU 專案融資','約 84','―','―']]),'2025 年專案融資約 335 億。'),
+ box('各家立場',tb([['投行','看法','關鍵理由'],['Citi','利差有收斂條件','供給見頂、類比 2021～22 年銀行'],['JPM','加碼雲端業者','A+ 評級、利差僅比 BB 窄 81bp'],['BofA','加碼 AI','經調整比指數寬 76bp，IG 最便宜'],['GS','減碼科技','供給續增、獲利化未明'],['Barclays','減碼（等低點）','FCF 2027 下半年觸底前不追'],['UBS','減碼','資金缺口逾 4,400 億、表外負債'],['MS','取消減碼、選擇性加碼長端','2027 年供給見頂，AA／AAA 業者利差接近 BBB']]),''),
+ box('Citi：2026 年 AI 融資來源（約 1 兆美元，十億美元）',hbars([['公開固定收益',540],['股權',310],['浮動利率工具',230]],'',560)+'<p class="note">公開固定收益含 IG、非投資等級、可轉債與少量結構型商品，只占全球約 20 兆公司與結構型信用市場的 2.7%，但已出現要求更高風險溢價的消化不良；下半年借款人轉向特別股、大型 IPO、聯貸與私募信貸。</p>',''),
+ box('Citi：2027 年 AI 融資分類展望',tb([['類別','2027 年','重點'],['雲端業者','持平到增加','公開發債放緩，表外結構持續成長；歐元發行轉向短中天期'],['資料中心','持平','開發週期拉長，融資由非投資等級轉向投資等級'],['新興雲端與晶片融資','持平到增加','新興雲端無擔保債放緩，晶片融資在聯貸市場成長，回歸基本面定價'],['電力、設備與基礎建設','增加（最看好）','電網與設備瓶頸愈來愈決定資料中心能否融資'],['AI 實驗室','上行風險','公開發債或 IPO 取決於能否證明報酬與現金流']]),''),
+ box('Citi：AI 槓桿融資與私募信貸（十億美元）',hbars([['非投資等級債 2026',53.7],['非投資等級債 2027F',44],['聯貸 2026',23.2],['聯貸 2027F',36]],'',60)+'<p class="note">合計由 770 億增至 800 億：非投資等級債 -20%，聯貸 +54%（主要為晶片融資）。私募信貸占 AI 融資比重預估由 12% 升至 25%；全球壽險約 35 兆資產若增配 0.5%，可釋出約 1,650 億融資能量。</p>','')],
+alloc:[
+ box('配置建議',tb([['類別','內容','依據'],['核心','5～10 年期投資級債，BBB 為主、搭配優質 AA','GS、JPM、UBS、Barclays、BofA 取交集'],['收益','BB 級非投資等級債（專業投資人）；AI 相關偏好電力、設備與基礎建設','JPM 報酬 8.5%、Barclays 8.0%～8.5%；Citi 非投資等級債團隊'],['搭配','財務最穩健的大型雲端業者 5～10 年期','JPM、BofA、Citi 看好；GS、Barclays 看淡'],['宜審慎','20 年以上超長債、CCC 與私募信貸、REITs、汽車、媒體與有線電視','多家減碼／壓力情境']]),'由各家觀點綜合整理，個別債券需依庫存與報價另選。')]
+};
+const extra=id=>EX[id]?`<div class="xd"><h3>細項數據</h3><div class="xg">${EX[id].join('')}</div></div>`:'';
+const deep=ps=>{const it=(ps||[]).flatMap(p=>NOTES[p]||[]);if(!it.length)return '';
+ return `<details class="deep"><summary><span class="dt">深度解讀（${it.length} 則）</span><span class="hint"></span></summary><ul>${it.map(x=>{if(typeof x!=='string'){return `<li data-s>${tb(x.t,'stack')}</li>`}
+  const fs=Object.keys(FIRMRE).filter(f=>FIRMRE[f].test(x));return `<li data-s data-nf="${fs.join(' ')}">${rich(x)}</li>`}).join('')}</ul></details>`};
+
+const card=v=>`<li data-s data-firm="${v[0]}"><b style="color:${COL[v[0]]}">${v[0]}</b>${esc(v[1])}</li>`;
+const stance=(t,tot)=>{const cols=t.dist.g.map(g=>{const vs=t.v.filter(v=>g[1].includes(v[0]));const un=g[0].startsWith('未');
+  return {lab:un&&vs.length?'其他觀點（'+g[0]+'）':g[0],n:un&&vs.length?vs.length:g[1].length,c:un?'#9aa7a8':g[2],vs,un,firms:g[1]}});
+ const inG=new Set(t.dist.g.flatMap(g=>g[1]));const left=t.v.filter(v=>!inG.has(v[0]));
+ if(left.length)cols.push({lab:'其他觀點',n:left.length,c:'#9aa7a8',vs:left,un:true,firms:[]});
+ return `<div class="dist"><h3>立場分布｜${esc(t.dist.label)}（${tot} 家）</h3><div class="tl">${cols.map(c=>`<div class="tc" style="--g:${c.c};flex:${c.vs.length?c.n+1.5:1.2} 1 0">
+  <div class="th">${esc(c.lab)}<span>${c.n}</span></div>
+  ${c.vs.length?`<ul class="view">${c.vs.map(card).join('')}</ul>`:`<p class="none">${c.firms.join('、')}</p>`}</div>`).join('')}</div></div>`};
+/* ---------- render themes ---------- */
+document.getElementById('themes').innerHTML=T.map((t,i)=>{
+ const tot=t.dist.g.reduce((s,g)=>s+g[1].length,0);
+ return `<section class="theme" id="${t.id}"><h2>${i+1}．${esc(t.t)}</h2><p class="hl" data-s>${esc(t.hl)}</p>
+ <div class="cd"><div class="c" data-s><h3>共識</h3><p>${esc(t.c)}</p></div><div class="d" data-s><h3>分歧</h3><p>${esc(t.d)}</p></div></div>
+ ${stance(t,tot)}
+ ${extra(t.id)}${deep(t.p)}
+ <div class="so"><div data-s><h3>對固收投組的含義</h3><p>${esc(t.so[0])}</p></div><div data-s><h3>風險與情境</h3><p>${esc(t.so[1])}</p></div><div data-s><h3>接下來要看</h3><p>${esc(t.so[2])}</p></div></div></section>`}).join('');
+
+/* ---------- numbers table ---------- */
+const nt=document.getElementById('numT');
+const fmt=(v,d)=>v==null?'—':(d===0?String(Math.round(v)):v.toFixed(d));
+nt.innerHTML=`<thead><tr><th>項目</th>${F.map(f=>`<th class="n" data-c="${f}">${f}</th>`).join('')}<th class="n">中位數</th><th class="n">區間</th><th>註</th></tr></thead><tbody>${NUM.map(([l,a,d])=>{const v=a.filter(x=>x!=null);return `<tr><td>${l}</td>${a.map((x,i)=>`<td class="n" data-c="${F[i]}">${fmt(x,d)}</td>`).join('')}<td class="n">${fmt(med(v),d)}</td><td class="n">${fmt(Math.min(...v),d)}～${fmt(Math.max(...v),d)}</td><td class="note">${NOTE[l]||''}</td></tr>`}).join('')}</tbody>`;
+
+/* ---------- charts ---------- */
+const Q=['1Q27','2Q27','3Q27','4Q27'];
+const YT={GS:[4.9,4.8,4.7,4.6],JPM:[5.1,5.05,5,4.95],UBS:[5,4.95,4.9,4.8],Barclays:[5.1,5.1,5.05,5],Citi:[5,5,5,5]};
+const QF=['4Q26','1Q27','2Q27','3Q27','4Q27'];
+const FF={GS:[4.25,4.5,4.5,4.5,4.25],JPM:[4.25,4.75,4.75,4.75,4.75],UBS:[4.25,4.5,4.5,4.5,4.5],Barclays:[4.25,4.5,4.5,4.5,4.5],BofA:[4.25,4.75,4.75,4.75,4.75],MS:[4.25,4.5,4.5,4.5,4.5],Citi:[4.25,4.5,4.25,4.0,3.75]};
+const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+function tipShow(html,ev){tip.innerHTML=html;tip.classList.add('on');const w=tip.offsetWidth,hh=tip.offsetHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+w>innerWidth-8)x=ev.clientX-w-14;if(y+hh>innerHeight-8)y=ev.clientY-hh-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
+function tipHide(){tip.classList.remove('on')}
+document.addEventListener('pointermove',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tip]');if(t)tipShow(t.getAttribute('data-tip'),ev);else if(!ev.target.closest('svg'))tipHide()});
+document.addEventListener('pointerdown',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tip]');if(t)tipShow(t.getAttribute('data-tip'),ev)});
+addEventListener('scroll',tipHide,{passive:true});
+function line(el,cats,ser,lo,hi,dg,unit){
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(s);let geo=null,hi_i=-1;
+ const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m={l:38,r:12,t:10,b:26},x=i=>m.l+(W-m.l-m.r)*i/(cats.length-1),y=v=>m.t+(H-m.t-m.b)*(hi-v)/(hi-lo);geo={W,H,m,x};
+  let g='';const st=(hi-lo)/4;for(let k=0;k<=4;k++){const v=lo+st*k;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v.toFixed(dg)}</text>`}
+  cats.forEach((c,i)=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="${i===hi_i?'var(--ink)':'var(--mute)'}" font-weight="${i===hi_i?700:400}">${c}</text>`);
+  if(hi_i>=0)g+=`<line x1="${x(hi_i)}" x2="${x(hi_i)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  for(const[f,v]of Object.entries(ser)){const on=sel==='ALL'||sel===f;g+=`<polyline fill="none" stroke="${COL[f]}" stroke-width="${on?2.6:1.2}" opacity="${on?1:.25}" points="${v.map((d,i)=>x(i)+','+y(d)).join(' ')}"/>`+v.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d)}" r="${i===hi_i&&on?5.5:on?3.5:2}" fill="${COL[f]}" stroke="var(--bg)" stroke-width="${i===hi_i?2:0}" opacity="${on?1:.25}"/>`).join('')}
+  g+=`<rect x="${m.l-10}" y="0" width="${W-m.l-m.r+20}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  s.innerHTML=g};
+ const pick=ev=>{if(!geo)return -1;const r=s.getBoundingClientRect(),mx=ev.clientX-r.left,step=(geo.W-geo.m.l-geo.m.r)/(cats.length-1);return Math.max(0,Math.min(cats.length-1,Math.round((mx-geo.m.l)/step)))};
+ const show=ev=>{ev.stopPropagation();const i=pick(ev);if(i<0)return;if(i!==hi_i){hi_i=i;draw()}
+  const rows=Object.entries(ser).map(([f,v])=>[f,v[i]]).sort((a,b)=>b[1]-a[1]);
+  tipShow(`<b>${cats[i]}</b>`+rows.map(([f,v])=>`<div class="tr${sel!=='ALL'&&sel!==f?' off':''}"><i style="background:${COL[f]}"></i>${f}<span>${v.toFixed(dg)}${unit||''}</span></div>`).join(''),ev)};
+ s.addEventListener('pointermove',show);s.addEventListener('pointerdown',show);
+ s.addEventListener('pointerleave',()=>{hi_i=-1;draw();tipHide()});
+ const ro=new ResizeObserver(draw);ro.observe(s);redraws.push(draw)}
+function lg(id,ser){document.getElementById(id).innerHTML=Object.keys(ser).map(f=>`<span><i style="background:${COL[f]}"></i>${f}</span>`).join('')}
+const redraws=[];let sel='ALL';
+line(document.getElementById('gdpFig'),Q,GDP,1.0,3.0,1,'%');lg('gdpLg',GDP);
+line(document.getElementById('ytFig'),Q,YT,4.4,5.2,2,'%');lg('ytLg',YT);
+line(document.getElementById('ffFig'),QF,FF,4.0,5.0,2,'%');lg('ffLg',FF);
+document.getElementById('msT').innerHTML='<thead><tr><th>情境</th><th class="n">機率</th><th class="n">GDP</th><th class="n">核心 PCE</th><th>政策利率</th></tr></thead><tbody>'+[
+ ['基準：韌性成長','45%','2.5%','2.6%','升至 4.25%～4.5%，2028 年第二季起降息'],['需求過熱','20%','3.4%','3.0%','2027 年第四季升至 5.625%'],['AI 生產力提升','10%','3.1%','2.4%','停在 4.25%～4.5% 至 2028 年底'],['油價與利率衝擊','10%','0.5%','3.0%','第三季前升至 5.375%，年底轉降'],['AI 放緩','15%','0.2%','2.1%','下半年快速降至 1.375%']
+].map(r=>`<tr data-s><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${r[4]}</td></tr>`).join('')+'</tbody>';
+
+/* hero range chart */
+{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');const el=document.getElementById('heroFig');el.appendChild(s);
+ const d=[['GS',4.6],['BofA',4.75],['UBS',4.8],['JPM',4.95],['Barclays',5.0],['MS',5.0],['Citi',5.0]],lo=4.4,hi=5.2;
+ const draw=()=>{const W=s.clientWidth,H=s.clientHeight,ml=78,mr=40,x=v=>ml+(W-ml-mr)*(v-lo)/(hi-lo),rh=(H-48)/d.length,LT=4.986,top=18;let g='';
+  [4.4,4.6,4.8,5.0,5.2].forEach(v=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H-22}" stroke="var(--line)"/><text x="${x(v)}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mute)">${v.toFixed(1)}%</text>`);
+  g+=`<line x1="${x(4.91)}" x2="${x(4.91)}" y1="${top-4}" y2="${H-22}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${x(4.91)-4}" y="11" font-size="11" text-anchor="end" fill="var(--mute)">11/20 4.91%</text><line x1="${x(LT)}" x2="${x(LT)}" y1="${top-4}" y2="${H-22}" stroke="var(--red)" stroke-width="1.5"/><text x="${x(LT)+4}" y="11" font-size="11" font-weight="600" fill="var(--red)">12/17 4.986%</text>`;
+  d.forEach(([f,v],i)=>{const yy=top+i*rh+rh/2;const on=sel==='ALL'||sel===f;g+=`<text x="${ml-8}" y="${yy+4}" text-anchor="end" font-size="13" fill="var(--ink)">${f}</text><rect x="${ml}" y="${yy-7}" width="${Math.max(0,x(v)-ml)}" height="14" rx="3" fill="${COL[f]}" opacity="${on?.9:.25}" class="hb2"/><rect x="0" y="${yy-rh/2}" width="${W}" height="${rh}" fill="transparent" data-tip="<b>${f}</b>｜10 年期 2027 年底 ${v.toFixed(2)}%<br>相對 12/17 的 4.986%：${(v-LT)>=0?'+':''}${Math.round((v-LT)*100)} bp<br>相對 11/20 的 4.91%：${(v-4.91)>=0?'+':''}${Math.round((v-4.91)*100)} bp"/><text x="${(x(v)<x(LT)&&x(LT)-x(v)<44)?x(LT)+5:x(v)+6}" y="${yy+4}" font-size="12" fill="var(--ink)">${v.toFixed(2)}%</text>`});
+  s.innerHTML=g};
+ const ro2=new ResizeObserver(draw);ro2.observe(s);redraws.push(draw)}
+
+/* ---------- sources ---------- */
+document.getElementById('srcT').innerHTML='<thead><tr><th>機構</th><th>研究原文</th><th>本頁主要用途</th></tr></thead><tbody>'+[
+ ['GS',SRC.GSe+'；'+SRC.GSr+'；'+SRC.GSc,'GDP、通膨分項、Fed 情境、殖利率與曲線、產業評等'],
+ ['JPM',SRC.JPe+'；'+SRC.JPf+'；'+SRC.JPs+'；'+SRC.JPy,'逐季 GDP 與通膨、利率點位、公債供需、IG／HY、雲端業者發債'],
+ ['UBS',SRC.UBe+'；'+SRC.UBr+'；'+SRC.UBc,'GDP 與財政、通膨時程、利率點位、壓力情境、雲端業者資金缺口'],
+ ['Barclays',SRC.BAg+'；'+SRC.BAr+'；'+SRC.BAc+'；'+SRC.BAs,'逐季 GDP、利率與曲線、公債供給、IG／HY、AI 時點判斷'],
+ ['BofA',SRC.BOe+'；'+SRC.BOc,'逐季 GDP 與通膨、IG 策略、雲端業者現金流'],
+ ['MS',SRC.MSe+'；'+SRC.MSc,'情境機率、Fed 資產負債表、財政與債務上限、IG／HY 預測、雲端業者發債與產業配置'],
+ ['Citi',SRC.CIe+'；'+SRC.CIs+'；'+SRC.CIh,'GDP、通膨、Fed 與 10 年期預測、財政與債務上限、IG 供給、雲端業者現金流、AI 融資管道'],
+ ['網路資料',SRC.CBO+'；'+SRC.NEWS,'聯邦支出結構與利息、華許發言（非投行報告）']
+].map(r=>`<tr data-s><td><b>${r[0]}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')+'</tbody>';
+
+/* ---------- calculator ---------- */
+const cT=document.getElementById('cT'),cY=document.getElementById('cY'),cD=document.getElementById('cD');
+function price(n,c,y){let p=0;const k=n*2;for(let i=1;i<=k;i++)p+=(c/2)/Math.pow(1+y/2,i);return p+100/Math.pow(1+y/2,k)}
+function calc(){const n=+cT.value,y=(+cY.value||0)/100,dy=+cD.value/10000,c=y*100;
+ document.getElementById('cDv').textContent=(dy>0?'+':'')+Math.round(dy*10000)+' bp';
+ const p1=price(n,c,y+dy)-100,dur=(price(n,c,y-0.0001)-price(n,c,y+0.0001))/(2*100*0.0001),tot=c+p1;
+ const pe=document.getElementById('rP');pe.textContent=(p1>=0?'+':'')+p1.toFixed(2)+'%';pe.className='big num '+(p1>=0?'pos':'neg');
+ document.getElementById('rD').textContent=dur.toFixed(2)+' 年';
+ const te=document.getElementById('rT');te.textContent=(tot>=0?'+':'')+tot.toFixed(2)+'%';te.className='num '+(tot>=0?'pos':'neg');
+ document.getElementById('rB').textContent='約 '+Math.round(c/dur*100)+' bp'}
+[cT,cY,cD].forEach(e=>e.addEventListener('input',calc));
+document.getElementById('presets').innerHTML=[['GS',4.6],['BofA',4.75],['UBS',4.8],['JPM',4.95],['Barclays',5.0],['MS',5.0],['Citi',5.0]].map(([f,v])=>`<button class="chip" data-v="${v}">${f} ${v.toFixed(2)}%</button>`).join('');
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cT.value='10';cY.value='4.986';cD.value=Math.round((+b.dataset.v-4.986)*100/5)*5;calc()});
+calc();
+
+/* ---------- firm filter ---------- */
+fb.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel=b.dataset.f;
+ fb.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+ document.querySelectorAll('[data-firm]').forEach(li=>li.classList.toggle('hid',sel!=='ALL'&&li.dataset.firm!==sel));
+ document.querySelectorAll('[data-nf]').forEach(li=>li.classList.toggle('hid',sel!=='ALL'&&!li.dataset.nf.split(' ').includes(sel)));
+ document.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('on',c.dataset.c===sel));
+ redraws.forEach(f=>f());
+ try{localStorage.setItem('ol27firm',sel)}catch(_){}});
+try{const s=localStorage.getItem('ol27firm');if(s)fb.querySelector(`[data-f="${s}"]`)?.click()}catch(_){}
+
+/* ---------- search ---------- */
+const orig=new Map();
+document.getElementById('q')?.addEventListener('input',e=>{const q=e.target.value.trim();
+ document.querySelectorAll('[data-s]').forEach(el=>{if(!orig.has(el))orig.set(el,el.innerHTML);el.innerHTML=orig.get(el);
+  if(!q){el.classList.remove('dim');return}
+  const hit=el.textContent.toLowerCase().includes(q.toLowerCase());el.classList.toggle('dim',!hit);
+  if(hit){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+   ns.forEach(n=>{const i=n.data.toLowerCase().indexOf(q.toLowerCase());if(i<0)return;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+q.length);const m=document.createElement('mark');r.surroundContents(m)})}})});
+
+
+/* ---------- 細項表格：太寬改整列、並排時上下對齊 ---------- */
+const FIRMS=/^(GS|JPM|UBS|Barclays|BofA|MS|Citi)$/;
+const fitX=()=>{const xs=[...document.querySelectorAll('.xg>.xt:not(.full)')];
+ document.querySelectorAll('.xg>.xt table.eqw').forEach(t=>t.classList.remove('eqw'));
+ xs.forEach(x=>x.classList.remove('wide','stretch'));
+ xs.forEach(x=>{const sc=x.querySelector('.bd>.scroll');if(sc&&sc.scrollWidth>sc.clientWidth+2)x.classList.add('wide')});
+ for(let k=0;k<4;k++){let ch=false;document.querySelectorAll('.xg').forEach(g=>{const rows={};[...g.children].filter(x=>!x.classList.contains('full')&&!x.classList.contains('wide')).forEach(x=>{(rows[x.offsetTop]??=[]).push(x)});
+  Object.values(rows).forEach(r=>{if(r.length===1&&r[0].offsetWidth<g.clientWidth*0.75){r[0].classList.add('wide');ch=true}})});if(!ch)break}
+ document.querySelectorAll('.xg').forEach(g=>{const rows={};[...g.children].filter(x=>!x.classList.contains('full')&&!x.classList.contains('wide')).forEach(x=>{(rows[x.offsetTop]??=[]).push(x)});
+  Object.values(rows).forEach(r=>{if(r.length<2)return;const t=r.map(x=>{const sc=x.querySelector('.bd>.scroll');return sc&&x.querySelector('.bd').children.length===1?sc.offsetHeight:0});
+   if(t.every(h=>h>0)&&Math.min(...t)/Math.max(...t)>=0.6)r.forEach(x=>x.classList.add('stretch'))})});
+ document.querySelectorAll('.xg>.xt table').forEach(t=>{const h=[...(t.rows[0]?.cells||[])].slice(1);if(h.length>=2&&h.filter(c=>FIRMS.test(c.textContent.trim())).length>=h.length-1){t.classList.add('eqw');const bad=[...t.querySelectorAll('td,th')].some(c=>c.scrollWidth>c.clientWidth+1);if(bad||t.closest('.scroll').clientWidth<640)t.classList.remove('eqw')}})};
+document.querySelectorAll('.scroll table td,.scroll table th').forEach(c=>{if(!c.closest('.stack')&&c.textContent.trim().length<=9)c.classList.add('sh')});
+const ovf=()=>document.querySelectorAll('.scroll').forEach(sc=>sc.classList.toggle('ovf',sc.scrollWidth>sc.clientWidth+2));
+fitX();ovf();addEventListener('load',()=>{fitX();ovf()});addEventListener('resize',()=>setTimeout(ovf,200));document.fonts?.ready.then(fitX);
+let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitX,150)});
+/* ---------- tabs by hash ---------- */
+const tabOf=h=>h==='overview'||!h?'overview':['data','paths','calc'].includes(h)?'data':h==='sources'?'sources':'macro';
+const mark=()=>{const h=location.hash.slice(1);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tabOf(h)))};
+addEventListener('hashchange',mark);mark();
+}
+</script>
+</body>
+</html>
